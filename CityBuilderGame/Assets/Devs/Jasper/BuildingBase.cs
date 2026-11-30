@@ -7,7 +7,9 @@ public abstract class BuildingBase : MonoBehaviour
     private int currentTimer = 0;
 
     [Range(0, 100)]
-    private int currentEfficiency = 0;
+    public int currentEfficiency = 0;
+
+    public int buildingLevel = 1;
     private void Start()
     {
         StartCoroutine(DelayAction());
