@@ -18,7 +18,7 @@ public class ServerConnection : MonoBehaviour
     
     
     [SerializeField] private string path = "/city_builder";
-    [SerializeField] private string testIp = "localhost";
+    [SerializeField] private string testIp = "localhost:25565";
     [SerializeField] private bool debugConnect = false;
     
     private string url;
@@ -26,6 +26,16 @@ public class ServerConnection : MonoBehaviour
     private HttpClient client;
     private HttpResponseMessage response;
     private StreamReader reader;
+
+
+    private string accessToken;
+    public string AccessToken => accessToken;
+
+    private int userId;
+    public int UserId => userId;
+    
+    private string username;
+    public string Username => username;
     
     
     private static ServerConnection instance;
@@ -84,10 +94,17 @@ public class ServerConnection : MonoBehaviour
     {
         if (debugConnect)
         {
-            bool ok = await Connect(testIp + ":25565", 5000);
+            bool ok = await Connect(testIp, 5000);
             Debug.Log(ok ? "Connected to: " + url : "Failed to connect.", this);
         
-            if (ok) Debug.Log(await SendRequest<test, test>(new test()));
+            if (ok)
+            {
+                Debug.Log(await SendRequest<test, test>(new test()));
+
+                Debug.Log(await SignIn("a@b.c", "test"));
+                
+                Debug.Log(username);
+            }
         }
     }
     
@@ -96,6 +113,12 @@ public class ServerConnection : MonoBehaviour
     private class test {}
     
  
+    /// <summary>
+    /// Attempts to connect to the server at the IP
+    /// </summary>
+    /// <param name="ip">the IP to try to connect to</param>
+    /// <param name="timeout">the time until the connect attempt times out</param>
+    /// <returns>true if connected successfully, false otherwise</returns>
     public async Task<bool> Connect(string ip, int timeout)
     {
         Task<bool> connect_task = ConnectAsync(ip);
@@ -161,8 +184,14 @@ public class ServerConnection : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Disconnects the client from the server if it is connected
+    /// </summary>
     public void Disconnect()
     {
+        accessToken = null;
+        username = null;
+        
         url = null;
         
         reader?.Dispose();
@@ -246,11 +275,117 @@ public class ServerConnection : MonoBehaviour
     }
 
 
+    public async Task<bool> SignIn(string email, string password)
+    {
+        byte[] private_key = new byte[32];
+        RandomNumberGenerator.Fill(private_key);
+        
+        byte[] public_key = ModPow(dhGenerator, private_key, dhPrime, 256);
+        
+        SignInResult result = await SendRequest<SignInResult, SignInData>(new SignInData
+        {
+            email = email,
+            password = password,
+            public_key = Convert.ToBase64String(public_key)
+        });
+        
+        if (result.success && result.reason == null) 
+        {
+            byte[] shared_secret = ModPow(Convert.FromBase64String(result.public_key), private_key, dhPrime, 256);
+            
+            using SHA256 sha = SHA256.Create();
+            
+            accessToken = Convert.ToBase64String(sha.ComputeHash(shared_secret));
+            
+            userId = result.user_id;
+            
+            username = result.username;
+
+            return true;
+        }
+
+        Debug.LogWarning(result.reason);
+            
+        return false;
+    }
+
+    public async Task<bool> SignUp(string email, string password, string username)
+    {
+        byte[] private_key = new byte[32];
+        RandomNumberGenerator.Fill(private_key);
+        
+        byte[] public_key = ModPow(dhGenerator, private_key, dhPrime, 256);
+        
+        SignInResult result = await SendRequest<SignInResult, SignUpData>(new SignUpData
+        {
+            email = email,
+            password = password,
+            username = username,
+            public_key = Convert.ToBase64String(public_key)
+        });
+        
+        if (result.success && result.reason == null) 
+        {
+            byte[] shared_secret = ModPow(Convert.FromBase64String(result.public_key), private_key, dhPrime, 256);
+            
+            using SHA256 sha = SHA256.Create();
+            
+            accessToken = Convert.ToBase64String(sha.ComputeHash(shared_secret));
+            
+            userId = result.user_id;
+            
+            this.username = result.username;
+            
+            return true;
+        }
+
+        Debug.LogWarning(result.reason);
+            
+        return false;
+    }
+
+    [Serializable]
+    private class SignInData
+    {
+        public string type = "sign_in";
+        public string email;
+        public string password;
+        public string public_key;
+    }
+    
+    [Serializable]
+    private class SignUpData
+    {
+        public string type = "sign_up";
+        public string email;
+        public string password;
+        public string username;
+        public string public_key;
+    }
+
+    [Serializable]
+    private class SignInResult
+    {
+        public bool success;
+        public string reason;
+        public int user_id;
+        public string username;
+        public string public_key;
+    }
+
+
+    /// <summary>
+    /// Sends a request to the server and returns the response
+    /// </summary>
+    /// <param name="data">the request data</param>
+    /// <typeparam name="T">the type of the response data, its class name is also the request type</typeparam>
+    /// <typeparam name="U">the type of the request data</typeparam>
+    /// <returns>the response data</returns>
     public async Task<T> SendRequest<T, U>(U data)
     {
         RequestPayload<U> payload = new RequestPayload<U>
         {
-            type = typeof(T).Name, // event type is name of requested class
+            type = typeof(T).Name, // request type is name of requested class
             data = data
         };
         

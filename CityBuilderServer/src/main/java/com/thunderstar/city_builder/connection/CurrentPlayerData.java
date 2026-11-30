@@ -1,6 +1,12 @@
 package com.thunderstar.city_builder.connection;
 
 import com.google.gson.JsonObject;
+import com.thunderstar.city_builder.config.Config;
+import com.thunderstar.city_builder.database.Database;
+import com.thunderstar.city_builder.ui.GuiApp;
+import org.bouncycastle.crypto.generators.Argon2BytesGenerator;
+import org.bouncycastle.crypto.params.Argon2Parameters;
+import org.jspecify.annotations.NonNull;
 
 import java.math.BigInteger;
 import java.nio.Buffer;
@@ -8,6 +14,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
+import java.sql.SQLException;
 import java.util.*;
 
 public class CurrentPlayerData {
@@ -17,6 +24,7 @@ public class CurrentPlayerData {
     private static final byte[] dhGenerator = { 0x02 };
 
     private static final Map<Integer, String> keyMap = new HashMap<>();
+    private static final Map<Integer, String> userTokenMap = new HashMap<>();
 
     public static JsonObject GetKeyRequest(JsonObject request) {
         int key_id = request.get("key_id").getAsInt();
@@ -60,6 +68,119 @@ public class CurrentPlayerData {
     }
 
 
+    public static JsonObject SignInRequest(JsonObject obj) {
+        String type = obj.get("type").getAsString();
+        String email = obj.get("email").getAsString();
+        String password = obj.get("password").getAsString();
+
+        byte[] private_key = new byte[32];
+        rand.nextBytes(private_key);
+
+        byte[] client_public_key = Base64.getDecoder().decode(obj.get("public_key").getAsString());
+        byte[] server_public_key = ModPow(dhGenerator, private_key, dhPrime, 256);
+
+        byte[] shared_secret = ModPow(client_public_key, private_key, dhPrime, 256);
+
+        JsonObject result = new JsonObject();
+
+        Database.UserData user_data = null;
+
+        try {
+            user_data = Database.GetUserByEmail(email);
+        } catch (SQLException ignored) {}
+
+        switch (type) {
+            case "sign_in" -> {
+                if (user_data == null) {
+                    result.addProperty("success", false);
+                    result.addProperty("reason", "account doesn't exist");
+                    return result;
+                } else {
+                    if (CheckPassword(password, user_data.passwordHash())) {
+                        MessageDigest sha;
+                        try {
+                            sha = MessageDigest.getInstance("SHA-256");
+                        } catch (NoSuchAlgorithmException e) {
+                            result.addProperty("success", false);
+                            result.addProperty("reason", "database error");
+                            return result;
+                        }
+
+                        String token = Base64.getEncoder().encodeToString(sha.digest(shared_secret));
+
+                        userTokenMap.put(user_data.id(), token);
+
+                        result.addProperty("success", true);
+                        result.addProperty("user_id", user_data.id());
+                        result.addProperty("username", user_data.username());
+                        result.addProperty("public_key", Base64.getEncoder().encodeToString(server_public_key));
+                        return result;
+                    } else {
+                        result.addProperty("success", false);
+                        result.addProperty("reason", "incorrect password");
+                        return result;
+                    }
+                }
+            }
+            case "sign_up" -> {
+                String username = obj.get("username").getAsString();
+
+                if (user_data != null) {
+                    result.addProperty("success", false);
+                    result.addProperty("reason", "account already exists");
+                    return result;
+                } else {
+                    try {
+                        user_data = Database.RegisterNewUser(email, HashPassword(password), username);
+
+                        GuiApp.instance.log(type);
+
+                        MessageDigest sha;
+                        try {
+                            sha = MessageDigest.getInstance("SHA-256");
+                        } catch (NoSuchAlgorithmException e) {
+                            result.addProperty("success", false);
+                            result.addProperty("reason", "database error");
+                            return result;
+                        }
+
+                        String token = Base64.getEncoder().encodeToString(sha.digest(shared_secret));
+
+                        userTokenMap.put(user_data.id(), token);
+
+                        result.addProperty("success", true);
+                        result.addProperty("user_id", user_data.id());
+                        result.addProperty("username", user_data.username());
+                        result.addProperty("public_key", Base64.getEncoder().encodeToString(server_public_key));
+                        return result;
+                    } catch (SQLException e) {
+                        result.addProperty("success", false);
+                        result.addProperty("reason", "database error");
+                        return result;
+                    }
+                }
+            }
+            case null, default -> {
+                result.addProperty("success", false);
+                result.addProperty("reason", "invalid or null type");
+                return result;
+            }
+        }
+    }
+
+    public static JsonObject SignOutRequest(JsonObject obj) {
+        int userId = obj.get("userId").getAsInt();
+
+        userTokenMap.remove(userId);
+
+        return new JsonObject();
+    }
+
+    public static String GetTokenByUserId(int userId) {
+        return userTokenMap.getOrDefault(userId, "");
+    }
+
+
     private static byte[] ModPow(byte[] base, byte[] power, byte[] mod, int outputBytes) {
         BigInteger baseValue = new BigInteger(1, base);
         BigInteger powerValue = new BigInteger(1, power);
@@ -74,5 +195,71 @@ public class CurrentPlayerData {
         System.arraycopy(raw, raw.length - copyLength, output, outputBytes - copyLength, copyLength);
 
         return output;
+    }
+
+
+    private static String HashPassword(@NonNull String password) {
+        byte[] salt = new byte[Config.data.argon2id_salt_length];
+        rand.nextBytes(salt);
+
+        byte[] hash = GenerateHash(password.getBytes(StandardCharsets.UTF_8), salt,
+                Config.data.argon2id_memory_kb, Config.data.argon2id_itterations, Config.data.argon2id_parallelism);
+
+        String encoded_salt = Base64.getUrlEncoder().withoutPadding().encodeToString(salt);
+
+        String encoded_hash = Base64.getUrlEncoder().withoutPadding().encodeToString(hash);
+
+        return "$argon2id$v=19$m=" + Config.data.argon2id_memory_kb +
+                ",t=" + Config.data.argon2id_itterations +
+                ",p=" + Config.data.argon2id_parallelism +
+                "$" + encoded_salt + "$" + encoded_hash;
+    }
+
+    private static boolean CheckPassword(String password, String hash) {
+        if (password == null || hash == null) return false;
+
+        try {
+            String[] parts = hash.split("\\$", -1);
+
+            if (parts.length != 6 || !parts[1].equals("argon2id") || ! parts[2].equals("v=19")) return false;
+
+            String[] parameters = parts[3].split(",");
+
+            if (parameters.length != 3) return false;
+
+            int memory = Integer.parseInt(parameters[0].substring(2));
+            int iterations = Integer.parseInt(parameters[1].substring(2));
+            int parallelism = Integer.parseInt(parameters[2].substring(2));
+
+            byte[] salt = Base64.getUrlDecoder().decode(parts[4]);
+            byte[] expected_hash = Base64.getUrlDecoder().decode(parts[5]);
+
+            if (salt.length < 16 || salt.length > 64 || expected_hash.length != Config.data.argon2id_hash_length) return false;
+
+            byte[] actual_hash = GenerateHash(password.getBytes(StandardCharsets.UTF_8), salt,
+                    memory, iterations, parallelism);
+
+            return MessageDigest.isEqual(expected_hash, actual_hash);
+        } catch (Exception ignore) {
+            return false;
+        }
+    }
+
+    private static byte[] GenerateHash(byte[] password, byte[] salt, int memory, int iterations, int parallelism) {
+        Argon2Parameters parameters = new Argon2Parameters.Builder(Argon2Parameters.ARGON2_id)
+                .withVersion(Argon2Parameters.ARGON2_VERSION_13)
+                .withSalt(salt)
+                .withMemoryAsKB(memory)
+                .withIterations(iterations)
+                .withParallelism(parallelism)
+                .build();
+
+        Argon2BytesGenerator generator = new Argon2BytesGenerator();
+        generator.init(parameters);
+
+        byte[] result = new byte[Config.data.argon2id_hash_length];
+        generator.generateBytes(password, result);
+
+        return result;
     }
 }

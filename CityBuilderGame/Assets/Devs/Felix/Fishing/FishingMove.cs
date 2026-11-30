@@ -49,7 +49,10 @@ public class FishingMove : MonoBehaviour
     {
         //uhh zorgt ervoor dat je niet buiten het scherm kan
         //verander dit als er like borders(?) komen!!!
-        if(pos.x < 0 || pos.x > 1930) return;
+        
+        // if(pos.x < 0 || pos.x > 1930) return;
+
+        //NOPE dit was niet de move cuhhh idk het fucked het up jaja
 
         posThatHookShouldBe = new Vector2(pos.x, hookStandardHeight);
 
