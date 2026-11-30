@@ -35,5 +35,10 @@ public class Config {
         public int threads = Runtime.getRuntime().availableProcessors();
         public int port = 25565;
         public String path = "/city_builder";
+        public int argon2id_salt_length = 16;
+        public int argon2id_hash_length = 32;
+        public int argon2id_memory_kb = 65536;
+        public int argon2id_itterations = 3;
+        public int argon2id_parallelism = 1;
     }
 }

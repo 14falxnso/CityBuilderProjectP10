@@ -44,6 +44,8 @@ public class Main {
             });
 
             RequestResponse.RegisterResponse("getKey", false, CurrentPlayerData::GetKeyRequest);
+
+            RequestResponse.RegisterResponse("SignInResult", true, CurrentPlayerData::SignInRequest);
         });
     }
 }

@@ -7,17 +7,23 @@ import java.util.List;
 public class Database {
     public static final String URL = "jdbc:sqlite:data/database.db";
 
+    private static final String GET_USER_BY_EMAIL_STMT = "SELECT * FROM data WHERE email = ?";
+    private static final String GET_USER_BY_ID_STMT = "SELECT * FROM data WHERE id = ?";
+    private static final String REGISTER_NEW_USER_STMT = "INSERT INTO data (email, password, username) VALUES (?, ?, ?)";
+
+
     public static void init() throws SQLException {
         Connection conn = DriverManager.getConnection(URL);
         Statement stmt = conn.createStatement();
 
         stmt.execute("CREATE TABLE IF NOT EXISTS data (" +
                 "id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE, password TEXT NOT NULL, " +
-                "username TEXT NOT NULL, tileData TEXT NOT NULL, resourceData TEXT NOT NULL)");
+                "username TEXT NOT NULL, tileData TEXT, resourceData TEXT)");
 
         stmt.close();
         conn.close();
     }
+
 
     public static List<String> getAllTableNames() throws SQLException {
         List<String> tables = new ArrayList<>();
@@ -35,4 +41,58 @@ public class Database {
 
         return tables;
     }
+
+
+    public static UserData GetUserByEmail(String email) throws SQLException {
+        UserData result = null;
+
+        Connection conn = DriverManager.getConnection(URL);
+        PreparedStatement stmt = conn.prepareStatement(GET_USER_BY_EMAIL_STMT);
+
+        stmt.setString(1, email);
+
+        ResultSet rset = stmt.executeQuery();
+
+        if (rset.next()) {
+            result = new UserData(
+                    rset.getInt("id"),
+                    rset.getString("email"),
+                    rset.getString("password"),
+                    rset.getString("username"),
+                    rset.getString("tileData"),
+                    rset.getString("resourceData")
+            );
+        }
+
+        rset.close();
+        stmt.close();
+        conn.close();
+
+        return result;
+    }
+
+    public static UserData RegisterNewUser(String email, String passwordHash, String username) throws SQLException {
+        Connection conn = DriverManager.getConnection(URL);
+        PreparedStatement stmt = conn.prepareStatement(REGISTER_NEW_USER_STMT);
+
+        stmt.setString(1, email);
+        stmt.setString(2, passwordHash);
+        stmt.setString(3, username);
+
+        stmt.execute();
+
+        stmt.close();
+        conn.close();
+
+        return GetUserByEmail(email);
+    }
+
+    public record UserData(
+            int id,
+            String email,
+            String passwordHash,
+            String username,
+            String tileData,
+            String resourceData
+    ) {}
 }
