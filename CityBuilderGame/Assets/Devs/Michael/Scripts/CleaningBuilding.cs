@@ -5,6 +5,9 @@ public class CleaningBuilding : BuildingBase
     private float countTime;
 
     [SerializeField] private GameObject buildingUI;
+    [SerializeField] private GameObject upgradeButton;
+
+    [SerializeField] private float radius = 5f;
     private void Update()
     {
         countTime += Time.deltaTime;
@@ -22,6 +25,8 @@ public class CleaningBuilding : BuildingBase
         // Implement the specific logic for the cleaning building's use
         Debug.Log("Cleaning building is being used!");
         // Add cleaning logic here, such as cleaning in radius
+
+        CleanArea();
     }
 
     public override void OnBuildingClicked()
@@ -50,21 +55,43 @@ public class CleaningBuilding : BuildingBase
     {
         base.OnBuildingUpgraded();
         // Additional logic specific to the cleaning building when upgraded
-        base.buildingLevel++;
-        if(base.buildingLevel == 3)
-        {
-            currentEfficiency = 100;
-        }else if (base.buildingLevel == 2)
+        buildingLevel++;
+        if (buildingLevel == 2)
         {
             currentEfficiency = 50;
+            radius = 10f;
         }
-            Debug.Log("Cleaning building upgraded!");
+        else if (buildingLevel == 3)
+        {
+            currentEfficiency = 100;
+            radius = 15f;
+        }
+        Debug.Log("Cleaning building upgraded!");
+
+        if (buildingLevel >= 3)
+        {
+            upgradeButton.SetActive(false);
+        }
     }
 
     private void CleanArea()
     {
-        // als effiency - level 3 - op level schoonmaken enz
+        Collider[] objectsInRadius = Physics.OverlapSphere(transform.position, radius);
 
-        // op radius maken , hoe hoger het level hoe groter de radius om schoonmaken
+        foreach (Collider obj in objectsInRadius)
+        {
+            //WaterObject water = obj.GetComponent<WaterObject>();
+
+            //if (water != null)
+            //{
+            //    water.CleanWater();
+            //}
+        }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, buildingLevel * 5f);
     }
 }
