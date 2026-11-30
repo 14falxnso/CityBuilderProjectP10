@@ -1,5 +1,7 @@
 package com.thunderstar.city_builder.database;
 
+import com.thunderstar.city_builder.ui.GuiApp;
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -9,7 +11,7 @@ public class Database {
 
     private static final String GET_USER_BY_EMAIL_STMT = "SELECT * FROM data WHERE email = ?";
     private static final String GET_USER_BY_ID_STMT = "SELECT * FROM data WHERE id = ?";
-    private static final String REGISTER_NEW_USER_STMT = "INSERT INTO data (email, password, username) VALUES (?, ?, ?)";
+    private static final String REGISTER_NEW_USER_STMT = "INSERT INTO data (email, password, username, tileData, resourceData) VALUES (?, ?, ?, ?, ?)";
 
 
     public static void init() throws SQLException {
@@ -72,19 +74,43 @@ public class Database {
     }
 
     public static UserData RegisterNewUser(String email, String passwordHash, String username) throws SQLException {
+        UserData result = null;
+
         Connection conn = DriverManager.getConnection(URL);
         PreparedStatement stmt = conn.prepareStatement(REGISTER_NEW_USER_STMT);
 
         stmt.setString(1, email);
         stmt.setString(2, passwordHash);
         stmt.setString(3, username);
+        stmt.setString(4, "{}");
+        stmt.setString(5, "{}");
 
-        stmt.execute();
+        GuiApp.instance.log(String.valueOf(stmt.execute()));
 
+        stmt.close();
+
+        stmt = conn.prepareStatement(GET_USER_BY_EMAIL_STMT);
+
+        stmt.setString(1, email);
+
+        ResultSet rset = stmt.executeQuery();
+
+        if (rset.next()) {
+            result = new UserData(
+                    rset.getInt("id"),
+                    rset.getString("email"),
+                    rset.getString("password"),
+                    rset.getString("username"),
+                    rset.getString("tileData"),
+                    rset.getString("resourceData")
+            );
+        }
+
+        rset.close();
         stmt.close();
         conn.close();
 
-        return GetUserByEmail(email);
+        return result;
     }
 
     public record UserData(

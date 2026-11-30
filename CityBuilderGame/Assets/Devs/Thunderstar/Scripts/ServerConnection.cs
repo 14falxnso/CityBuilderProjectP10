@@ -34,6 +34,9 @@ public class ServerConnection : MonoBehaviour
     private int userId;
     public int UserId => userId;
     
+    private string username;
+    public string Username => username;
+    
     
     private static ServerConnection instance;
 
@@ -94,7 +97,14 @@ public class ServerConnection : MonoBehaviour
             bool ok = await Connect(testIp, 5000);
             Debug.Log(ok ? "Connected to: " + url : "Failed to connect.", this);
         
-            if (ok) Debug.Log(await SendRequest<test, test>(new test()));
+            if (ok)
+            {
+                Debug.Log(await SendRequest<test, test>(new test()));
+
+                Debug.Log(await SignIn("a@b.c", "test"));
+                
+                Debug.Log(username);
+            }
         }
     }
     
@@ -179,6 +189,9 @@ public class ServerConnection : MonoBehaviour
     /// </summary>
     public void Disconnect()
     {
+        accessToken = null;
+        username = null;
+        
         url = null;
         
         reader?.Dispose();
@@ -276,7 +289,7 @@ public class ServerConnection : MonoBehaviour
             public_key = Convert.ToBase64String(public_key)
         });
         
-        if (result.success) 
+        if (result.success && result.reason == null) 
         {
             byte[] shared_secret = ModPow(Convert.FromBase64String(result.public_key), private_key, dhPrime, 256);
             
@@ -285,6 +298,8 @@ public class ServerConnection : MonoBehaviour
             accessToken = Convert.ToBase64String(sha.ComputeHash(shared_secret));
             
             userId = result.user_id;
+            
+            username = result.username;
 
             return true;
         }
@@ -309,7 +324,7 @@ public class ServerConnection : MonoBehaviour
             public_key = Convert.ToBase64String(public_key)
         });
         
-        if (result.success) 
+        if (result.success && result.reason == null) 
         {
             byte[] shared_secret = ModPow(Convert.FromBase64String(result.public_key), private_key, dhPrime, 256);
             
@@ -318,6 +333,8 @@ public class ServerConnection : MonoBehaviour
             accessToken = Convert.ToBase64String(sha.ComputeHash(shared_secret));
             
             userId = result.user_id;
+            
+            this.username = result.username;
             
             return true;
         }
@@ -330,7 +347,7 @@ public class ServerConnection : MonoBehaviour
     [Serializable]
     private class SignInData
     {
-        public string type = "sing_in";
+        public string type = "sign_in";
         public string email;
         public string password;
         public string public_key;
@@ -339,7 +356,7 @@ public class ServerConnection : MonoBehaviour
     [Serializable]
     private class SignUpData
     {
-        public string type = "sing_up";
+        public string type = "sign_up";
         public string email;
         public string password;
         public string username;

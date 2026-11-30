@@ -3,6 +3,7 @@ package com.thunderstar.city_builder.connection;
 import com.google.gson.JsonObject;
 import com.thunderstar.city_builder.config.Config;
 import com.thunderstar.city_builder.database.Database;
+import com.thunderstar.city_builder.ui.GuiApp;
 import org.bouncycastle.crypto.generators.Argon2BytesGenerator;
 import org.bouncycastle.crypto.params.Argon2Parameters;
 import org.jspecify.annotations.NonNull;
@@ -89,39 +90,50 @@ public class CurrentPlayerData {
         } catch (SQLException ignored) {}
 
         switch (type) {
-            case "sing_in" -> {
+            case "sign_in" -> {
                 if (user_data == null) {
                     result.addProperty("success", false);
                     result.addProperty("reason", "account doesn't exist");
+                    return result;
                 } else {
-                    MessageDigest sha;
-                    try {
-                        sha = MessageDigest.getInstance("SHA-256");
-                    } catch (NoSuchAlgorithmException e) {
+                    if (CheckPassword(password, user_data.passwordHash())) {
+                        MessageDigest sha;
+                        try {
+                            sha = MessageDigest.getInstance("SHA-256");
+                        } catch (NoSuchAlgorithmException e) {
+                            result.addProperty("success", false);
+                            result.addProperty("reason", "database error");
+                            return result;
+                        }
+
+                        String token = Base64.getEncoder().encodeToString(sha.digest(shared_secret));
+
+                        userTokenMap.put(user_data.id(), token);
+
+                        result.addProperty("success", true);
+                        result.addProperty("user_id", user_data.id());
+                        result.addProperty("username", user_data.username());
+                        result.addProperty("public_key", Base64.getEncoder().encodeToString(server_public_key));
+                        return result;
+                    } else {
                         result.addProperty("success", false);
-                        result.addProperty("reason", "database error");
+                        result.addProperty("reason", "incorrect password");
                         return result;
                     }
-
-                    String token = Base64.getEncoder().encodeToString(sha.digest(shared_secret));
-
-                    userTokenMap.put(user_data.id(), token);
-
-                    result.addProperty("success", true);
-                    result.addProperty("user_id", user_data.id());
-                    result.addProperty("username", user_data.username());
-                    result.addProperty("public_key", Base64.getEncoder().encodeToString(server_public_key));
                 }
             }
-            case "sing_up" -> {
+            case "sign_up" -> {
                 String username = obj.get("username").getAsString();
 
                 if (user_data != null) {
                     result.addProperty("success", false);
                     result.addProperty("reason", "account already exists");
+                    return result;
                 } else {
                     try {
                         user_data = Database.RegisterNewUser(email, HashPassword(password), username);
+
+                        GuiApp.instance.log(type);
 
                         MessageDigest sha;
                         try {
@@ -140,19 +152,20 @@ public class CurrentPlayerData {
                         result.addProperty("user_id", user_data.id());
                         result.addProperty("username", user_data.username());
                         result.addProperty("public_key", Base64.getEncoder().encodeToString(server_public_key));
+                        return result;
                     } catch (SQLException e) {
                         result.addProperty("success", false);
                         result.addProperty("reason", "database error");
+                        return result;
                     }
                 }
             }
             case null, default -> {
                 result.addProperty("success", false);
                 result.addProperty("reason", "invalid or null type");
+                return result;
             }
         }
-
-        return result;
     }
 
     public static JsonObject SignOutRequest(JsonObject obj) {
