@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,6 +9,7 @@ public class Dialogue : MonoBehaviour
 {
     [SerializeField] private TextAsset dialogueJson;
     public List<DialogueLine> allLines = new List<DialogueLine>();
+    [SerializeField] private float timeBetweenLines = 0.05f;
     [SerializeField] private TextMeshProUGUI dialogueText;
     [SerializeField] private TextMeshProUGUI talkingIndicator;
     [SerializeField] private string testString;
@@ -16,6 +18,7 @@ public class Dialogue : MonoBehaviour
     [SerializeField] private List<Character> characters = new List<Character>();
 
     [SerializeField] private Image characterImage;
+    [SerializeField] private TextMeshProUGUI characterName;
 
 
     private bool isSkipPressed = false;
@@ -62,12 +65,13 @@ public class Dialogue : MonoBehaviour
 
         //vindt de image jaja
         characterImage.sprite = characters.Find((x) => x.name == line.character).image;
+        characterName.text = line.character;
     }
 
     //wojow dit is zo cool ja
     private IEnumerator NewTextAnimation(string text)
     {
-        yield return new WaitForSeconds(0.15f);
+        yield return new WaitForSeconds(timeBetweenLines);
 
         isSkipPressed = false;
 
@@ -84,7 +88,7 @@ public class Dialogue : MonoBehaviour
             if (isSkipPressed && i > 4)
             {
                 yield return new WaitForSeconds(0.1f);
-                
+
                 dialogueText.text = text;
                 ReadyForNextText();
 

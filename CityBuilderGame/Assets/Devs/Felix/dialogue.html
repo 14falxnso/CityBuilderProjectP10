@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Dialogue → JSON</title>
+<style>
+  body { font-family: sans-serif; max-width: 800px; margin: 20px auto; padding: 0 12px; }
+  h2 { margin-top: 28px; }
+  .row { display: flex; gap: 6px; margin-bottom: 6px; align-items: flex-start; }
+  .row textarea { flex: 1; min-height: 48px; }
+  .row input { flex: 1; }
+  #json { width: 100%; height: 260px; font-family: monospace; }
+  button { cursor: pointer; }
+</style>
+</head>
+<body>
+
+<h1>Dialogue → JSON</h1>
+
+<h2>Characters</h2>
+<div id="chars"></div>
+<div class="row">
+  <input id="newChar" placeholder="Nieuwe character...">
+  <button onclick="addChar()">+ Toevoegen</button>
+</div>
+
+<h2>Dialogue</h2>
+<div id="lines"></div>
+<button onclick="addLine()">+ Nieuwe regel</button>
+
+<h2>JSON</h2>
+<textarea id="json" readonly></textarea><br>
+<button onclick="copyJson()">Kopieer</button>
+<button onclick="downloadJson()">Download dialogue.json</button>
+
+<script>
+var state = { characters: ["Speler", "NPC"], lines: [{ character: "Speler", text: "" }] };
+
+try {
+  var saved = localStorage.getItem("dialogueState");
+  if (saved) state = JSON.parse(saved);
+} catch (e) {}
+
+function save() {
+  try { localStorage.setItem("dialogueState", JSON.stringify(state)); } catch (e) {}
+  document.getElementById("json").value = JSON.stringify(state, null, 2);
+}
+
+function renderChars() {
+  var box = document.getElementById("chars");
+  box.innerHTML = "";
+  state.characters.forEach(function (name, i) {
+    var row = document.createElement("div");
+    row.className = "row";
+    var inp = document.createElement("input");
+    inp.value = name;
+    inp.oninput = function () {
+      var old = state.characters[i];
+      state.characters[i] = inp.value;
+      state.lines.forEach(function (l) { if (l.character === old) l.character = inp.value; });
+      renderLines();
+      save();
+    };
+    var del = document.createElement("button");
+    del.textContent = "✕";
+    del.onclick = function () {
+      var old = state.characters[i];
+      state.characters.splice(i, 1);
+      state.lines.forEach(function (l) { if (l.character === old) l.character = state.characters[0] || ""; });
+      renderChars(); renderLines(); save();
+    };
+    row.appendChild(inp);
+    row.appendChild(del);
+    box.appendChild(row);
+  });
+}
+
+function addChar() {
+  var inp = document.getElementById("newChar");
+  var name = inp.value.trim();
+  if (!name) return;
+  state.characters.push(name);
+  inp.value = "";
+  renderChars(); renderLines(); save();
+}
+
+function renderLines() {
+  var box = document.getElementById("lines");
+  box.innerHTML = "";
+  state.lines.forEach(function (line, i) {
+    var row = document.createElement("div");
+    row.className = "row";
+
+    var sel = document.createElement("select");
+    state.characters.forEach(function (c) {
+      var o = document.createElement("option");
+      o.value = c; o.textContent = c;
+      if (c === line.character) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.onchange = function () { line.character = sel.value; save(); };
+
+    var ta = document.createElement("textarea");
+    ta.value = line.text;
+    ta.placeholder = "Tekst...";
+    ta.oninput = function () { line.text = ta.value; save(); };
+
+    var up = document.createElement("button");
+    up.textContent = "↑";
+    up.onclick = function () { move(i, -1); };
+    var down = document.createElement("button");
+    down.textContent = "↓";
+    down.onclick = function () { move(i, 1); };
+    var del = document.createElement("button");
+    del.textContent = "✕";
+    del.onclick = function () { state.lines.splice(i, 1); renderLines(); save(); };
+
+    row.appendChild(sel);
+    row.appendChild(ta);
+    row.appendChild(up);
+    row.appendChild(down);
+    row.appendChild(del);
+    box.appendChild(row);
+  });
+}
+
+function addLine() {
+  var last = state.lines[state.lines.length - 1];
+  state.lines.push({ character: last ? last.character : (state.characters[0] || ""), text: "" });
+  renderLines(); save();
+}
+
+function move(i, dir) {
+  var j = i + dir;
+  if (j < 0 || j >= state.lines.length) return;
+  var tmp = state.lines[i];
+  state.lines[i] = state.lines[j];
+  state.lines[j] = tmp;
+  renderLines(); save();
+}
+
+function copyJson() {
+  var t = document.getElementById("json");
+  t.select();
+  document.execCommand("copy");
+}
+
+function downloadJson() {
+  var blob = new Blob([document.getElementById("json").value], { type: "application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "dialogue.json";
+  a.click();
+}
+
+renderChars();
+renderLines();
+save();
+</script>
+</body>
+</html>
