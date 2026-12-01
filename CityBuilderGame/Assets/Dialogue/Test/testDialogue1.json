@@ -1,0 +1,24 @@
+{
+  "characters": [
+    "tom",
+    "rock"
+  ],
+  "lines": [
+    {
+      "character": "tom",
+      "text": "yoyoy ik hou van vibecoden en claude! leuk om je te ontmoeten."
+    },
+    {
+      "character": "rock",
+      "text": "ik ben de rock. uit fortnite. ik hou van fortnite. ik ben sterk."
+    },
+    {
+      "character": "tom",
+      "text": "aha! is fortnite ook AI? dan vind ik het heel leuk en vermakend. ik ben benieuwd!"
+    },
+    {
+      "character": "rock",
+      "text": "nee. het is about drive. het is about power. we blijven hongering."
+    }
+  ]
+}
