@@ -1,9 +1,16 @@
 package com.thunderstar.city_builder.database;
 
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.thunderstar.city_builder.Main;
+import com.thunderstar.city_builder.connection.PlayerData;
 import com.thunderstar.city_builder.ui.GuiApp;
+import org.jspecify.annotations.NonNull;
 
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 public class Database {
@@ -62,8 +69,8 @@ public class Database {
                     rset.getString("email"),
                     rset.getString("password"),
                     rset.getString("username"),
-                    rset.getString("tileData"),
-                    rset.getString("resourceData")
+                    JsonParser.parseString(rset.getString("tileData")).getAsJsonObject(),
+                    JsonParser.parseString(rset.getString("resourceData")).getAsJsonObject()
             );
         }
 
@@ -83,8 +90,8 @@ public class Database {
         stmt.setString(1, email);
         stmt.setString(2, passwordHash);
         stmt.setString(3, username);
-        stmt.setString(4, "{}");
-        stmt.setString(5, "{}");
+        stmt.setString(4, new PlayerData.TileData().toString());
+        stmt.setString(5, new PlayerData.ResourceData(new Date().getTime(), 0, 100, 0, 0, 5, 0, 0).toString());
 
         GuiApp.instance.log(String.valueOf(stmt.execute()));
 
@@ -102,8 +109,8 @@ public class Database {
                     rset.getString("email"),
                     rset.getString("password"),
                     rset.getString("username"),
-                    rset.getString("tileData"),
-                    rset.getString("resourceData")
+                    JsonParser.parseString(rset.getString("tileData")).getAsJsonObject(),
+                    JsonParser.parseString(rset.getString("resourceData")).getAsJsonObject()
             );
         }
 
@@ -114,12 +121,43 @@ public class Database {
         return result;
     }
 
+    public static UserData[] GetAllUsers() throws SQLException {
+        List<UserData> results = new ArrayList<>();
+
+        Connection conn = DriverManager.getConnection(URL);
+        PreparedStatement stmt = conn.prepareStatement(GET_ALL_USERS_STMT);
+
+        ResultSet rset = stmt.executeQuery();
+
+        while (rset.next()) {
+            results.add(new UserData(
+                    rset.getInt("id"),
+                    rset.getString("email"),
+                    rset.getString("password"),
+                    rset.getString("username"),
+                    JsonParser.parseString(rset.getString("tileData")).getAsJsonObject(),
+                    JsonParser.parseString(rset.getString("resourceData")).getAsJsonObject()
+            ));
+        }
+
+        rset.close();
+        stmt.close();
+        conn.close();
+
+        return results.toArray(new UserData[0]);
+    }
+
     public record UserData(
             int id,
             String email,
             String passwordHash,
             String username,
-            String tileData,
-            String resourceData
-    ) {}
+            JsonObject tileData,
+            JsonObject resourceData
+    ) {
+        @Override @NonNull
+        public String toString() {
+            return Main.GSON.toJson(this);
+        }
+    }
 }

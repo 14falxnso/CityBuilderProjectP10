@@ -11,8 +11,12 @@ import com.thunderstar.city_builder.util.Commands;
 import com.thunderstar.city_builder.util.Threading;
 
 import javax.swing.*;
+import java.sql.SQLException;
+import java.util.Arrays;
 
 public class Main {
+    public static final Gson GSON = new Gson();
+
     public static void main(String[] args) throws Exception {
         SwingUtilities.invokeLater(() -> {
             GuiApp.instance = new GuiApp();
@@ -42,6 +46,12 @@ public class Main {
                 GuiApp.instance.log(new Gson().toJson(obj));
                 return obj;
             });
+
+            try {
+                System.out.println(Arrays.toString(Database.GetAllUsers()));
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
 
             RequestResponse.RegisterResponse("getKey", false, CurrentPlayerData::GetKeyRequest);
 
