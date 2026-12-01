@@ -62,7 +62,7 @@ public class GridSystem : MonoBehaviour
 
         if (Input.GetKeyDown(rotateKey))
         {
-            rotationSteps = (rotationSteps + 1) % 2;
+            rotationSteps = (rotationSteps + 1) % 2; // 2 was 4
             tempObject.transform.rotation = Quaternion.Euler(0f, rotationSteps * 90f, 0f);
         }
 
