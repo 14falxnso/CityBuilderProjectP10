@@ -11,6 +11,7 @@ public class Database {
 
     private static final String GET_USER_BY_EMAIL_STMT = "SELECT * FROM data WHERE email = ?";
     private static final String GET_USER_BY_ID_STMT = "SELECT * FROM data WHERE id = ?";
+    private static final String GET_ALL_USERS_STMT = "SELECT * FROM data";
     private static final String REGISTER_NEW_USER_STMT = "INSERT INTO data (email, password, username, tileData, resourceData) VALUES (?, ?, ?, ?, ?)";
 
 
