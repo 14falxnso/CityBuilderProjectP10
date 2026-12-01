@@ -4,10 +4,13 @@ public class CleaningBuilding : BuildingBase
 {
     private float countTime;
 
-    [SerializeField] private GameObject buildingUI;
-    [SerializeField] private GameObject upgradeButton;
-
     [SerializeField] private float radius = 5f;
+
+    private void Start()
+    {
+        statisticsUI.SetActive(true);
+        bigTabUI.SetActive(false);
+    }
     private void Update()
     {
         countTime += Time.deltaTime;
@@ -33,7 +36,7 @@ public class CleaningBuilding : BuildingBase
     {
         base.OnBuildingClicked();
         // Additional logic specific to the cleaning building when clicked
-        buildingUI.SetActive(true);
+        bigTabUI.SetActive(true);
         Debug.Log("Cleaning building clicked!");
     }
 
@@ -86,6 +89,19 @@ public class CleaningBuilding : BuildingBase
             //{
             //    water.CleanWater();
             //}
+        }
+    }
+
+    private void OpenBuildingDetailTab()
+    {
+        if (statisticsUI.activeSelf)
+        {
+            bigTabUI.SetActive(!statisticsUI.activeSelf);
+        }
+        else
+        {
+            bigTabUI.SetActive(false);
+            statisticsUI.SetActive(true);
         }
     }
 

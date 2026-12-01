@@ -6,6 +6,11 @@ public abstract class BuildingBase : MonoBehaviour
     public int TimeBetweenActivations = 10;
     private int currentTimer = 0;
 
+    [Header("UI Info")]
+    public GameObject statisticsUI;
+    public GameObject bigTabUI;
+    public GameObject upgradeButton;
+
     [Range(0, 100)]
     public int currentEfficiency = 0;
 
