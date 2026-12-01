@@ -87,8 +87,8 @@ public class PlanetZooCamera : MonoBehaviour
 
         HandleKeyboardPan();
         HandleEdgeScroll();
-        HandleKeyRotate();
-        HandleMouseOrbit(mouseDelta);
+        //HandleKeyRotate(); / rotatie links rechts door middel van 
+        //HandleMouseOrbit(mouseDelta); / rotatie links rechts
         HandleMousePan(mouseDelta);
         HandleZoom();
 
@@ -162,13 +162,13 @@ public class PlanetZooCamera : MonoBehaviour
         targetPivot -= move * unitsPerPixel;
     }
 
-    private void HandleKeyRotate()
-    {
-        if (Input.GetKey(KeyCode.Q)) targetYaw -= keyRotateSpeed * Time.deltaTime;
-        if (Input.GetKey(KeyCode.E)) targetYaw += keyRotateSpeed * Time.deltaTime;
-        if (Input.GetKey(KeyCode.R)) targetPitch += keyTiltSpeed * Time.deltaTime;
-        if (Input.GetKey(KeyCode.F)) targetPitch -= keyTiltSpeed * Time.deltaTime;
-    }
+    //private void HandleKeyRotate()
+    //{
+    //    if (Input.GetKey(KeyCode.Q)) targetYaw -= keyRotateSpeed * Time.deltaTime;
+    //    if (Input.GetKey(KeyCode.E)) targetYaw += keyRotateSpeed * Time.deltaTime;
+    //    if (Input.GetKey(KeyCode.R)) targetPitch += keyTiltSpeed * Time.deltaTime;
+    //    if (Input.GetKey(KeyCode.F)) targetPitch -= keyTiltSpeed * Time.deltaTime;
+    //}
 
     private void HandleMouseOrbit(Vector3 mouseDelta)
     {
