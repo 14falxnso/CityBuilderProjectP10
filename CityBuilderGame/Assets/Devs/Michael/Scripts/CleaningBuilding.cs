@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class CleaningBuilding : BuildingBase
@@ -5,6 +6,9 @@ public class CleaningBuilding : BuildingBase
     private float countTime;
 
     [SerializeField] private float radius = 5f;
+
+    [SerializeField] private TextMeshProUGUI informationText;
+    
 
     private void Start()
     {
