@@ -11,7 +11,7 @@ public abstract class BuildingBase : MonoBehaviour
     public GameObject bigTabUI;
     public GameObject upgradeButton;
 
-    [Range(0, 100)]
+    [Range(0, 150)] // 100 is normaal, 150 is ff als max
     public int currentEfficiency = 0;
 
     public int buildingLevel = 1;

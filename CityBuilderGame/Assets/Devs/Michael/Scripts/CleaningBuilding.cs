@@ -8,6 +8,10 @@ public class CleaningBuilding : BuildingBase
     [SerializeField] private float radius = 5f;
 
     [SerializeField] private TextMeshProUGUI informationText;
+
+    [SerializeField] private GameObject waterObject;
+
+    
     
 
     private void Start()
@@ -18,7 +22,7 @@ public class CleaningBuilding : BuildingBase
     private void Update()
     {
         countTime += Time.deltaTime;
-        if (countTime >= 5 )
+        if (countTime >= 20 ) // je moet het wel bijhouden
         {
             currentEfficiency -= 1;
             if (currentEfficiency < 0)
@@ -87,12 +91,8 @@ public class CleaningBuilding : BuildingBase
 
         foreach (Collider obj in objectsInRadius)
         {
-            //WaterObject water = obj.GetComponent<WaterObject>();
-
-            //if (water != null)
-            //{
-            //    water.CleanWater();
-            //}
+            // krijgt resources en word toegevoegd 
+            waterObject = obj.gameObject;
         }
     }
 
@@ -108,6 +108,8 @@ public class CleaningBuilding : BuildingBase
             statisticsUI.SetActive(true);
         }
     }
+
+
 
     private void OnDrawGizmosSelected()
     {

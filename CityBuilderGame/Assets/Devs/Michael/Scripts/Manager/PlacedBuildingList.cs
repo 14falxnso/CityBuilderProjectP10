@@ -10,10 +10,10 @@ public class PlacedBuildingList : MonoBehaviour
     public GameObject researchHut;
 
     [Header("Housing")]
-    public List<GameObject> residentHouses;
+    public List<GameObject> residentHouses; // residentHouse - script
 
     [Header("Cleaning Hut")]
-    public List<GameObject> cleaningHuts;
+    public List<CleaningBuilding> cleaningHuts;
 
     [Header("Fishing Hut")]
     public List<GameObject> fishingHuts;
