@@ -5,31 +5,31 @@ using UnityEngine;
 public class PlacedBuildingList : MonoBehaviour
 {
     [Header("Single Buildings")]
-    public GameObject townHall;
-    public GameObject watchtowerBuilding;
-    public GameObject researchHut;
+    public TownHall townHall;
+    public WatchTower watchtowerBuilding;
+    public ResearchHut researchHut;
 
     [Header("Housing")]
-    public List<GameObject> residentHouses; // residentHouse - script
+    public List<ResidentHouse> residentHouses; // residentHouse - script
 
     [Header("Cleaning Hut")]
     public List<CleaningBuilding> cleaningHuts;
 
     [Header("Fishing Hut")]
-    public List<GameObject> fishingHuts;
+    public List<FishingHut> fishingHuts;
 
     [Header("Wood Storages")]
-    public List<GameObject> woodStorages;
+    public List<WoodStorage> woodStorages;
 
     [Header("Metal Storages")]
-    public List<GameObject> metalStorages;
+    public List<MetalStorage> metalStorages;
 
     [Header("Trawling Nets")]
-    public List<GameObject> trawlingNets;
+    public List<TrawlingNet> trawlingNets;
 
     [Header("Èntertainment")]
-    public List<GameObject> entertainmentBuildings;
+    public List<EntertainmentBuilding> entertainmentBuildings;
 
     [Header("Farms")]
-    public List<GameObject> farmBuildings;
+    public List<FarmBuilding> farmBuildings;
 }

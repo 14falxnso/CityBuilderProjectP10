@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class GodManager : MonoBehaviour
@@ -31,16 +32,48 @@ public class GodManager : MonoBehaviour
     }
     private void WisdomMode()
     {
-        // efficiency van research kosten +20%
+        ResearchHut researchHut = placedBuildingList.researchHut;
+        researchHut.currentEfficiency = 80;
+
+        // efficiency van research kosten +20% - kosten zijn lager met 20%
     }
     private void FoodMode()
     {
+        for (int i = 0; i < placedBuildingList.fishingHuts.Count; i++)
+        {
+            FishingHut fishingHut = placedBuildingList.fishingHuts[i];
+           fishingHut.currentEfficiency = 120;
+        }
+
         // efficiency van food storage / building +20%
     }
     private void FertilityMode() 
     {
-        // populatie gaat omhoog
-        
+        for (int i = 0; i < placedBuildingList.residentHouses.Count; i++)
+        {
+            ResidentHouse residentBuilding = placedBuildingList.residentHouses[i];
+            residentBuilding.currentEfficiency = 120;
+
+
+            if (residentBuilding.buildingLevel == 4)
+            {
+                residentBuilding.population = 28; // 24
+            }
+            else if (residentBuilding.buildingLevel == 3)
+            {
+                residentBuilding.population = 17; // 14
+            }
+            else if (residentBuilding.buildingLevel == 2)
+            {
+                residentBuilding.population = 10; // 8
+            }
+            else if (residentBuilding.buildingLevel == 1)
+            {
+                residentBuilding.population = 5; // 4
+            }
+        }
+        // populatie gaat extr
+
     }
     private void MaterialGirlMode()
     {

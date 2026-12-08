@@ -17,8 +17,8 @@ public class CityStatsManager : MonoBehaviour
 
     // alleen variablen - connecties gaat vanaf de buildings
     [Header("Player Information")]
-    public int level;
-    public float experience;
+    public int level = 1;
+    public float experience = 0;
 
     [Header("God Information")]
     public string chosenGod;
@@ -26,14 +26,12 @@ public class CityStatsManager : MonoBehaviour
     [Header("City Information")]
     public int population;
     public int leaderboardRanking;
-    public int cityLikes; // ideetje?
+    public int cityLikes = 0; // ideetje?
 
-    [Header("Materials")]
+    [Header("Materials")] // later bepalend
     public int metal;
     public int bamboo;
     public int wood;
     public int food;
-
-    
 
 }
