@@ -1,13 +1,31 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class Dialogue : MonoBehaviour
 {
+    public static Dialogue Instance;
+
+    private void Awake() {
+        if(Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
+    }
+    
+    //dit is voor de test!!!
     [SerializeField] private TextAsset dialogueJson;
+    //dit is forreal jaja
+    public List<DialoguePart> dialogueParts = new List<DialoguePart>();
+
+
     public List<DialogueLine> allLines = new List<DialogueLine>();
     [SerializeField] private float timeBetweenLines = 0.05f;
     [SerializeField] private TextMeshProUGUI dialogueText;
@@ -20,30 +38,44 @@ public class Dialogue : MonoBehaviour
     [SerializeField] private Image characterImage;
     [SerializeField] private TextMeshProUGUI characterName;
 
+    [SerializeField] private CanvasGroup canvasGroup;
+
 
     private bool isSkipPressed = false;
     private bool isReadyForNextText = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        JSONtoDialogue();
-        NewDialogue(allLines[currentDialogue]);
+        canvasGroup.alpha = 0f;
+        StartCoroutine(StartDelayTest());
     }
 
-    // Update is called once per frame
-    void Update()
+    private IEnumerator StartDelayTest()
     {
-        
+        yield return new WaitForSeconds(1.5f);
+        StartDialogue("Test");
     }
 
-    private void JSONtoDialogue()
+    private void JSONtoDialogue(TextAsset asset)
     {
-        DialogueData data = JsonUtility.FromJson<DialogueData>(dialogueJson.text);
+        if(allLines.Count > 0)
+        {
+            allLines.Clear();
+        }
+
+        DialogueData data = JsonUtility.FromJson<DialogueData>(asset.text);
         allLines = data.lines;
     }
 
     public void SkipDialogue()
     {
+        if(currentDialogue > allLines.Count - 1)
+        {
+            Debug.Log("dialogue ended!!!");
+            EndDialogue();
+            return;
+        }
+
         //dit gaat werken trust
         if (!isReadyForNextText)
         {
@@ -61,6 +93,7 @@ public class Dialogue : MonoBehaviour
 
     private void NewDialogue(DialogueLine line)
     {
+        canvasGroup.alpha = 1f;
         StartCoroutine(NewTextAnimation(line.text));
 
         //vindt de image jaja
@@ -122,6 +155,7 @@ public class Dialogue : MonoBehaviour
         }
 
         yield return new WaitForSeconds(0.1f);
+
         ReadyForNextText();
     }
 
@@ -130,6 +164,28 @@ public class Dialogue : MonoBehaviour
         talkingIndicator.text = "->";
         isReadyForNextText = true;
         isSkipPressed = false;
+    }
+
+    public void StartDialogue(string dialogueName)
+    {
+        DialoguePart part = dialogueParts.Find(x => x.name == dialogueName);
+
+        if(part == null)
+        {
+            Debug.LogError("nope niet gevonden ):");
+            return;
+        }
+
+        currentDialogue = 0;
+        JSONtoDialogue(part.textAsset);
+        NewDialogue(allLines[currentDialogue]);
+    }
+
+    private void EndDialogue()
+    {
+        allLines.Clear();
+        currentDialogue = 0;
+        canvasGroup.alpha = 0f;
     }
 }
 
@@ -151,4 +207,11 @@ public class Character
 {
     public string name;
     public Sprite image;
+}
+
+[System.Serializable]
+public class DialoguePart
+{
+    public string name;
+    public TextAsset textAsset;
 }
