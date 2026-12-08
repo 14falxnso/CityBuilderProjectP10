@@ -1079,6 +1079,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: MichaelCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 882712451820881839, guid: df64375d177b66a48a693404134afbc0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2679342210918967147, guid: df64375d177b66a48a693404134afbc0, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2679342210918967147, guid: df64375d177b66a48a693404134afbc0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2679342210918967147, guid: df64375d177b66a48a693404134afbc0, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5265762325969411537, guid: df64375d177b66a48a693404134afbc0, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1157,6 +1173,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5265762325969411537, guid: df64375d177b66a48a693404134afbc0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5828491656418835615, guid: df64375d177b66a48a693404134afbc0, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5828491656418835615, guid: df64375d177b66a48a693404134afbc0, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
