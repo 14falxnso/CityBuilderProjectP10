@@ -4,6 +4,7 @@ public class BambooStorage : StoragesBase
 {
     private void Start()
     {
+        currentStorage = CityStatsManager.instance.bamboo;
         maxAmountStorage = 250;
     }
 
