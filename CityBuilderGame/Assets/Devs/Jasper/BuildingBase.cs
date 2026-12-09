@@ -1,30 +1,24 @@
-using System.Collections;
 using UnityEngine;
 
 public abstract class BuildingBase : MonoBehaviour
 {
     public int TimeBetweenActivations = 10;
-    private int currentTimer = 0;
+    private int currentTimer = 1;
 
     [Header("UI Info")]
     public GameObject statisticsUI;
     public GameObject bigTabUI;
     public GameObject upgradeButton;
 
-    [Range(0, 150)] // 100 is normaal, 150 is ff als max
-    public int currentEfficiency = 0;
+    [Range(1, 150)] // 100 is normaal, 150 is ff als max
+    public int currentEfficiency = 50;
 
     public int buildingLevel = 1;
-    private void Start()
-    {
-        StartCoroutine(DelayAction());
-    }
+
 
     virtual public void OnBuildingClicked()
     {
-        //Open the building/upgrade menu
-        //Highlight the building in some way
-        //Be able to see effieciency
+        Debug.Log("Building clicked: " + gameObject.name);
 
     }
 
@@ -52,14 +46,6 @@ public abstract class BuildingBase : MonoBehaviour
         //Sounds, animations, etc
     }
 
-    IEnumerator DelayAction()
-    {
-        while (true)
-        {
-            BuildingUse();
-            yield return new WaitForSeconds(TimeBetweenActivations / (currentEfficiency / 100)); //This will make the building use faster if the efficiency is higher
-        }
-    }
 }
 
 

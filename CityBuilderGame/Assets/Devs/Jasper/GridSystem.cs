@@ -26,13 +26,21 @@ public class GridSystem : MonoBehaviour
     public Material lineMaterial;
     public float lineWidth = 0.02f;
 
-    public bool BuildingModeActive = true;
+    public bool BuildingModeActive = false;
 
     private GameObject tempObject;
+    public GameObject gridParent;
+    private Renderer[] tempRenderers;
+
     private static readonly HashSet<Vector2Int> occupiedCells = new HashSet<Vector2Int>();
-    private int rotationSteps = 0; // 0..3, each step = 90 degrees
+    private int rotationSteps = 0;
     private Vector2Int currentOrigin;
     private bool canPlace;
+
+    public event System.Action<Vector2Int, Vector2Int, GameObject> OnBuildingPlaced;
+    public Vector2Int CurrentOrigin => currentOrigin;
+    public Vector2Int CurrentSize => EffectiveSize;
+
     private Vector2Int EffectiveSize =>
         (rotationSteps % 2 == 0) ? buildingSize : new Vector2Int(buildingSize.y, buildingSize.x);
 
@@ -43,26 +51,38 @@ public class GridSystem : MonoBehaviour
         pivotOffsetX = buildingData != null ? buildingData.pivotOffsetX : pivotOffsetX;
         pivotOffsetZ = buildingData != null ? buildingData.pivotOffsetZ : pivotOffsetZ;
         buildingSize = buildingData != null ? buildingData.size : buildingSize;
+
         BuildingModeActive = true;
         occupiedCells.Clear();
     }
-    private void Start()
-    {
-        if (!BuildingModeActive) return;
 
-        CreateTempObject();
-        DrawGrid();
-        rotationSteps = (rotationSteps + 1) % 4;
-        tempObject.transform.rotation = Quaternion.Euler(0f, rotationSteps * 90f, 0f);
+
+    public void SetBuildingMode(bool active)
+    {
+        BuildingModeActive = active;
+
+        if (active)
+        {
+            if (tempObject == null) CreateTempObject();
+            if (gridParent == null) DrawGrid();
+
+            tempObject.SetActive(true);
+            gridParent.SetActive(true);
+        }
+        else
+        {
+            if (tempObject != null) tempObject.SetActive(false);
+            if (gridParent != null) gridParent.SetActive(false);
+        }
     }
 
     private void Update()
     {
-        if (!BuildingModeActive) return;
+        if (!BuildingModeActive || tempObject == null) return;
 
         if (Input.GetKeyDown(rotateKey))
         {
-            rotationSteps = (rotationSteps + 1) % 2; // 2 was 4
+            rotationSteps = (rotationSteps + 1) % 2; // use % 4 if you want all four directions
             tempObject.transform.rotation = Quaternion.Euler(0f, rotationSteps * 90f, 0f);
         }
 
@@ -74,8 +94,6 @@ public class GridSystem : MonoBehaviour
 
     private void UpdateTempPosition()
     {
-        if (!BuildingModeActive) return;
-
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
         if (!Physics.Raycast(ray, out RaycastHit hit)) return;
 
@@ -128,23 +146,29 @@ public class GridSystem : MonoBehaviour
     {
         Vector2Int size = EffectiveSize;
 
-        Instantiate(objectToPlace, tempObject.transform.position, tempObject.transform.rotation);
+        GameObject placed = Instantiate(objectToPlace, tempObject.transform.position, tempObject.transform.rotation);
 
         for (int x = 0; x < size.x; x++)
             for (int z = 0; z < size.y; z++)
                 occupiedCells.Add(new Vector2Int(currentOrigin.x + x, currentOrigin.y + z));
+
+        OnBuildingPlaced?.Invoke(currentOrigin, size, placed);
     }
 
     private void CreateTempObject()
     {
+        // Instantiate a scene copy of the prefab. Never modify the prefab asset itself.
         tempObject = Instantiate(objectToPlace);
+        tempObject.transform.rotation = Quaternion.Euler(0f, rotationSteps * 90f, 0f);
 
         foreach (Collider c in tempObject.GetComponentsInChildren<Collider>())
             c.enabled = false;
 
-        foreach (Renderer renderer in tempObject.GetComponentsInChildren<Renderer>())
+        tempRenderers = tempObject.GetComponentsInChildren<Renderer>();
+
+        foreach (Renderer renderer in tempRenderers)
         {
-            Material mat = renderer.material;
+            Material mat = renderer.material; // safe: this is a scene instance
             Color color = mat.color;
             color.a = 0.5f;
             mat.color = color;
@@ -162,12 +186,16 @@ public class GridSystem : MonoBehaviour
 
     private void SetTempObjectColor(Color color)
     {
-        foreach (Renderer renderer in tempObject.GetComponentsInChildren<Renderer>())
-            renderer.material.color = new Color(color.r, color.g, color.b, 0.5f);
+        if (tempRenderers == null) return;
+
+        Color tinted = new Color(color.r, color.g, color.b, 0.5f);
+        foreach (Renderer renderer in tempRenderers)
+            renderer.material.color = tinted;
     }
+
     private void DrawGrid()
     {
-        GameObject gridParent = new GameObject("Grid Lines");
+        gridParent = new GameObject("Grid Lines");
         gridParent.transform.SetParent(transform);
 
         for (int x = 0; x <= gridWidth; x++)
@@ -194,8 +222,6 @@ public class GridSystem : MonoBehaviour
         lr.SetPosition(0, start);
         lr.SetPosition(1, end);
     }
-
-
 
     private void OnDrawGizmos()
     {
