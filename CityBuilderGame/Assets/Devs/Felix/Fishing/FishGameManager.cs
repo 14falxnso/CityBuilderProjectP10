@@ -65,6 +65,8 @@ public class FishGameManager : MonoBehaviour
     [SerializeField] private List<Image> fishCaughtUIimg = new List<Image>(); 
     [SerializeField] private GameObject fishCaughtHolder;
 
+    [SerializeField] private Image depthIndicator;
+
     private bool hasGameEndedAlready = false;
 
     private void Start() {
@@ -105,6 +107,7 @@ public class FishGameManager : MonoBehaviour
             sunLight.intensity = 2f / 100f * depthPercentage;
 
             //0.9 = donker, 0 = licht
+            UpdateFishUI();
         }
 
         yield return new WaitForSeconds(1f);
@@ -140,13 +143,13 @@ public class FishGameManager : MonoBehaviour
 
         endGameFishStats.energyUsed = 10f;
 
-        for(int i = 0; i < 200; i++)
+        for(int i = 0; i < 100; i++)
         {
             yield return new WaitForFixedUpdate();
-            playField.transform.position += Vector3.up * 10f;
+            playField.transform.position += Vector3.up * 25f;
         }
 
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(1f);
 
         ShowStatScreen(endGameFishStats);
     }
@@ -225,6 +228,34 @@ public class FishGameManager : MonoBehaviour
     private void UpdateFishUI()
     {
         fishCountTracker.text = currentFishCaught + "/" + maxFishCaught;
+        depthIndicator.fillAmount = 1f - depthPercentage / 100f;
+
+        //zet kleur voor depth indicator
+        // if(depthPercentage > 40f)
+        // {
+        //     depthIndicator.color = Color.yellow;
+        // }else if(depthPercentage > 60f)
+        // {
+        //     depthIndicator.color = Color.orange;
+        // }else if(depthPercentage > 80f)
+        // {
+        //     depthIndicator.color = Color.red;
+        // }
+        // else
+        // {
+        //     depthIndicator.color = Color.blue;
+        // }
+
+        if(depthPercentage < 40f)
+        {
+            depthIndicator.color = Color.blue;
+        }else if(depthPercentage < 60f)
+        {
+            depthIndicator.color = Color.yellow;
+        }else if(depthPercentage < 80f)
+        {
+            depthIndicator.color = Color.orange;
+        }
 
         for(int i = 0; i < currentFishCaught; i++)
         {

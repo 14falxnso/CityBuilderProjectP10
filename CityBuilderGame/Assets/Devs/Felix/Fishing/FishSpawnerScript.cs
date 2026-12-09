@@ -33,7 +33,19 @@ public class FishSpawnerScript : MonoBehaviour
             float newDelay = Random.Range(spawnTimeRange[0], spawnTimeRange[1]);
 
             yield return new WaitForSecondsRealtime(newDelay);
+
+            if(Random.Range(0f, 10f) > 8f)
+            {
+                StartCoroutine(StartDoubleSpawn());
+            }
+
             SpawnFish();
         }
+    }
+
+    private IEnumerator StartDoubleSpawn()
+    {
+        yield return new WaitForSeconds(0.7f);
+        SpawnFish();
     }
 }
