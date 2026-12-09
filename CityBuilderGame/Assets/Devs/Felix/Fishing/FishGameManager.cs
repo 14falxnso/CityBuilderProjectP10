@@ -59,6 +59,12 @@ public class FishGameManager : MonoBehaviour
     [Header("wat coole deco dingen")]
     [SerializeField] private CanvasGroup tutorialGroup;
 
+    [SerializeField] private TextMeshProUGUI fishCountTracker;
+
+    [SerializeField] private GameObject fishCaughtUI;
+    [SerializeField] private List<Image> fishCaughtUIimg = new List<Image>(); 
+    [SerializeField] private GameObject fishCaughtHolder;
+
     private bool hasGameEndedAlready = false;
 
     private void Start() {
@@ -69,6 +75,22 @@ public class FishGameManager : MonoBehaviour
         statScreenHolder.SetActive(false);
 
         endGameFishStats = new EndGameFishStats();
+        
+        UpdateFishUI();
+
+        //zet de fishing UI neer
+        for(int i = 0; i < maxFishCaught; i++)
+        {
+            GameObject ui = Instantiate(
+                fishCaughtUI,
+                fishCaughtHolder.transform
+            );
+
+            Image img = ui.GetComponent<Image>();
+            fishCaughtUIimg.Add(img);
+
+            img.color = new Color(0.7f, 0.7f, 0.7f, 0.5f);
+        }
     }
 
     private IEnumerator DepthTimer()
@@ -133,6 +155,8 @@ public class FishGameManager : MonoBehaviour
     {
         currentFishCaught++;
 
+        UpdateFishUI();
+
         if(currentFishCaught >= maxFishCaught)
         {
             StartCoroutine(EndFishingGame());
@@ -196,6 +220,16 @@ public class FishGameManager : MonoBehaviour
         }
 
         tutorialGroup.alpha = 0f;
+    }
+
+    private void UpdateFishUI()
+    {
+        fishCountTracker.text = currentFishCaught + "/" + maxFishCaught;
+
+        for(int i = 0; i < currentFishCaught; i++)
+        {
+            fishCaughtUIimg[i].color = Color.white;
+        }
     }
 }
 
