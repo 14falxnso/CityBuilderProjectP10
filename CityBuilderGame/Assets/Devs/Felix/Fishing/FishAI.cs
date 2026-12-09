@@ -21,6 +21,9 @@ public class FishAI : MonoBehaviour
 
     [Header("stats vand de vis")]
     [SerializeField] private FishStats fishStats;
+
+    [SerializeField] private Material[] rarityMaterials = new Material[3];
+    [SerializeField] private MeshRenderer spriteRenderer;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -51,7 +54,19 @@ public class FishAI : MonoBehaviour
         transform.position = startPos;
 
         fishStats.weight = scaleFactor * Random.Range(0.8f, 1.3f);
-        fishStats.rarity = GenerateRarityNumber(0, 10);
+        fishStats.rarity = GenerateRarityNumber(0f, 10f);
+
+        if(fishStats.rarity < 3)
+        {
+            spriteRenderer.material = rarityMaterials[0];
+        }else if(fishStats.rarity < 6)
+        {
+            spriteRenderer.material = rarityMaterials[1];
+        }
+        else
+        {
+            spriteRenderer.material = rarityMaterials[2];
+        }
 
         //check of de vis aan de ene kant staat en dan uhh spiegel that thang
         if(startPos.x > (20f + 1900f) / 2 && Random.Range(0, 10) > 3)
@@ -80,7 +95,7 @@ public class FishAI : MonoBehaviour
         if(isDead) return;
         //animatie soort dinges!
         float angle = Mathf.Sin(Time.time * 10f) * 5f;
-        transform.localRotation = Quaternion.Euler(0f, angle, 0f);
+        transform.localRotation = Quaternion.Euler(0f, 0f, angle);
 
         //die ene flip factor zorgt voor goede bewegin!
         transform.position -= Vector3.up * speedDown + Vector3.left * speed * flipFactor;
