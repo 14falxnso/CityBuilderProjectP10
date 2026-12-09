@@ -22,9 +22,7 @@ public abstract class BuildingBase : MonoBehaviour
 
     virtual public void OnBuildingClicked()
     {
-        //Open the building/upgrade menu
-        //Highlight the building in some way
-        //Be able to see effieciency
+        OpenBuildingDetailTab(); //OPENT DE GAVE UI
 
     }
 

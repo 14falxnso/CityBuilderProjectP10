@@ -1,48 +1,41 @@
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class Player : MonoBehaviour
 {
-    [SerializeField] private GridSystem gridSystem;
-    [SerializeField] private LayerMask buildingLayer = ~0; // set to your Building layer in the Inspector
-    [SerializeField] private float maxDistance = 200f;
+    [SerializeField] private Tile gebouwOmTeBouwen;
+    [SerializeField] private Grid grid;
+    [SerializeField] private bool isInBuildingMode = false;
 
-    private Camera cam;
-    private BuildingBase selectedBuilding;
-
-    private void Start()
+    public bool IsInBuildingMode
     {
-        cam = Camera.main;
-
-        if (gridSystem == null)
-            gridSystem = FindFirstObjectByType<GridSystem>();
+        get { return isInBuildingMode; }
+        set { isInBuildingMode = value; }
     }
 
     private void Update()
     {
-        if (!Input.GetMouseButtonDown(0)) return;
+        if (Input.GetKeyDown(KeyCode.B))
+        {
+            isInBuildingMode = !isInBuildingMode;
+            Debug.Log("Building mode toggled: " + isInBuildingMode);
+        }
 
-        if (cam == null) cam = Camera.main;
-        if (cam == null) return;
+        if (Input.GetKeyDown(KeyCode.Mouse0))
+        {
+            if (isInBuildingMode)
+            {
+
+            }
+            else
+            {
+                Debug.Log("Not in building mode. Cannot place building.");
+            }
+        }
 
 
-        Ray ray = cam.ScreenPointToRay(Input.mousePosition);
-
-        if (!Physics.Raycast(ray, out RaycastHit hit, maxDistance, buildingLayer, QueryTriggerInteraction.Ignore))
-            return;
-
-        Debug.Log($"Hit: {hit.collider.name} | layer: {LayerMask.LayerToName(hit.collider.gameObject.layer)} | root: {hit.collider.transform.root.name}", hit.collider);
-
-        BuildingBase building = hit.collider.GetComponentInParent<BuildingBase>();
-        if (building == null)
-            building = hit.collider.GetComponentInChildren<BuildingBase>();
-
-        Debug.Log($"Building found: {building != null}");
 
 
-        if (building == null) return;
-
-        selectedBuilding = building;
-        building.OnBuildingClicked();
 
     }
 }

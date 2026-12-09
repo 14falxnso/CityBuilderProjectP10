@@ -178,7 +178,7 @@ MonoBehaviour:
   maxPollution: 100
   overrides: []
   drawGizmos: 1
-  gizmoAlpha: 0.5
+  gizmoAlpha: 0.583
   gizmoHeight: 0.02
 --- !u!4 &305589983
 Transform:
@@ -543,7 +543,7 @@ MonoBehaviour:
   gridSystem: {fileID: 314204820}
   buildingLayer:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 8
   maxDistance: 200
 --- !u!4 &1151432819
 Transform:
