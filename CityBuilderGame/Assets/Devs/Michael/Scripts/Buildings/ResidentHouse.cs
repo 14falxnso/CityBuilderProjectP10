@@ -47,5 +47,7 @@ public class ResidentHouse : BuildingBase
         {
             upgradeButton.SetActive(false);
         }
+
+        buildingLevel++;
     }
 }

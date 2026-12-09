@@ -66,17 +66,6 @@ public class CleaningBuilding : BuildingBase
     {
         base.OnBuildingUpgraded();
         // Additional logic specific to the cleaning building when upgraded
-        buildingLevel++;
-        if (buildingLevel == 2)
-        {
-            currentEfficiency = 50;
-            radius = 10f;
-        }
-        else if (buildingLevel == 3)
-        {
-            currentEfficiency = 100;
-            radius = 15f;
-        }
         Debug.Log("Cleaning building upgraded!");
 
         if (buildingLevel >= 3)
@@ -95,20 +84,6 @@ public class CleaningBuilding : BuildingBase
             waterObject = obj.gameObject;
         }
     }
-
-    private void OpenBuildingDetailTab()
-    {
-        if (statisticsUI.activeSelf)
-        {
-            bigTabUI.SetActive(!statisticsUI.activeSelf);
-        }
-        else
-        {
-            bigTabUI.SetActive(false);
-            statisticsUI.SetActive(true);
-        }
-    }
-
 
 
     private void OnDrawGizmosSelected()

@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class FishingBuilding : BuildingBase
 {
+    
+
     public override void BuildingUse()
     {
         // Implement the specific logic for the fishing building's use
