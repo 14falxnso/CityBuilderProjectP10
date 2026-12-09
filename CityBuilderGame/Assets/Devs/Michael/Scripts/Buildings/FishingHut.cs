@@ -2,14 +2,13 @@ using UnityEngine;
 
 public class FishingHut : BuildingBase
 {
-    // currenteffiency voor material
-    [Range(0, 150)] // food is voor food - logisch he
-    public int foodEfficiency = 100;
+    private float countTime;
+    [SerializeField] private float radius = 1f;
 
     public override void OnBuildingClicked()
     {
         base.OnBuildingClicked();
-        // Additional logic specific to the cleaning building when clicked
+        // Additional logic specific to the fishing building when clicked
         bigTabUI.SetActive(true);
         Debug.Log("FishingHut clicked!");
     }
@@ -24,19 +23,32 @@ public class FishingHut : BuildingBase
     public override void OnBuildingMoved()
     {
         base.OnBuildingMoved();
-        // Additional logic specific to the cleaning building when moved
+        // Additional logic specific to the fishing building when moved
         Debug.Log("FishingHut moved!");
     }
 
     public override void OnBuildingUpgraded()
     {
         base.OnBuildingUpgraded();
-        // Additional logic specific to the cleaning building when upgraded
+        // Additional logic specific to the fishing building when upgraded
         buildingLevel++;
 
         if (buildingLevel >= 3)
         {
             upgradeButton.SetActive(false);
+        }
+    }
+
+    private void CatchFood()
+    {
+        Collider[] objectsInRadius = Physics.OverlapSphere(transform.position, radius);
+
+        foreach (Collider food in objectsInRadius)
+        {
+            if (!food.CompareTag("Food")) continue;
+
+            CityStatsManager.instance.food++;
+            Destroy(food.gameObject);
         }
     }
 }

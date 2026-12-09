@@ -4,6 +4,7 @@ public class FoodStorage : StoragesBase
 {
     private void Start()
     {
+        currentStorage = CityStatsManager.instance.food;
         maxAmountStorage = 250;
     }
 

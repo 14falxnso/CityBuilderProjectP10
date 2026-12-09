@@ -169,6 +169,8 @@ MonoBehaviour:
   residentHouses: []
   cleaningHuts: []
   fishingHuts: []
+  foodStorages: []
+  bambooStorage: []
   woodStorages: []
   metalStorages: []
   trawlingNets: []
@@ -1055,6 +1057,10 @@ PrefabInstance:
     - target: {fileID: 1680849847895332376, guid: 1daf6f1cd3fe11540832ee831f120a28, type: 3}
       propertyPath: buildingMenuButton
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3543409496933094692, guid: 1daf6f1cd3fe11540832ee831f120a28, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6973435311471869745, guid: 1daf6f1cd3fe11540832ee831f120a28, type: 3}
       propertyPath: timelineText
