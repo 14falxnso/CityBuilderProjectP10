@@ -52,6 +52,19 @@ public abstract class BuildingBase : MonoBehaviour
         //Sounds, animations, etc
     }
 
+    public void OpenBuildingDetailTab()
+    {
+        if (statisticsUI.activeSelf)
+        {
+            bigTabUI.SetActive(!statisticsUI.activeSelf);
+        }
+        else
+        {
+            bigTabUI.SetActive(false);
+            statisticsUI.SetActive(true);
+        }
+    }
+
     IEnumerator DelayAction()
     {
         while (true)

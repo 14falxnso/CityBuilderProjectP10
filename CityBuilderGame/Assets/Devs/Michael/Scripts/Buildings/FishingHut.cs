@@ -2,6 +2,10 @@ using UnityEngine;
 
 public class FishingHut : BuildingBase
 {
+    // currenteffiency voor material
+    [Range(0, 150)] // food is voor food - logisch he
+    public int foodEfficiency = 100;
+
     public override void OnBuildingClicked()
     {
         base.OnBuildingClicked();

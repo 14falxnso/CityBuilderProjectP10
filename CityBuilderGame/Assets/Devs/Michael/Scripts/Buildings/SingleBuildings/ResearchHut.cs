@@ -36,4 +36,7 @@ public class ResearchHut : BuildingBase
             upgradeButton.SetActive(false);
         }
     }
+
+
+
 }

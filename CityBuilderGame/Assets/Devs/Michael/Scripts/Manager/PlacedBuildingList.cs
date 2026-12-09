@@ -18,6 +18,12 @@ public class PlacedBuildingList : MonoBehaviour
     [Header("Fishing Hut")]
     public List<FishingHut> fishingHuts;
 
+    [Header("Food Storages")]
+    public List<FoodStorage> foodStorages;
+
+    [Header("Bamboo Storages")]
+    public List<BambooStorage> bambooStorage;
+
     [Header("Wood Storages")]
     public List<WoodStorage> woodStorages;
 

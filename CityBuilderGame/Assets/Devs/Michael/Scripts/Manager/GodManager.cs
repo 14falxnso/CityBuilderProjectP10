@@ -42,7 +42,9 @@ public class GodManager : MonoBehaviour
         for (int i = 0; i < placedBuildingList.fishingHuts.Count; i++)
         {
             FishingHut fishingHut = placedBuildingList.fishingHuts[i];
-           fishingHut.currentEfficiency = 120;
+            fishingHut.foodEfficiency = 120; 
+
+            fishingHut = null;
         }
 
         // efficiency van food storage / building +20%
@@ -71,12 +73,20 @@ public class GodManager : MonoBehaviour
             {
                 residentBuilding.population = 5; // 4
             }
+
+            residentBuilding = null;
         }
-        // populatie gaat extr
+        // populatie gaat extra
 
     }
     private void MaterialGirlMode()
     {
-        // efficiency van materialbuilding +20%
+        for (int i = 0; i < placedBuildingList.fishingHuts.Count; i++)
+        {
+            // efficiency van materialbuilding +20%
+            FishingHut fishingHut = placedBuildingList.fishingHuts[i];
+            fishingHut.currentEfficiency = 120;
+            fishingHut = null;
+        }
     }
 }
