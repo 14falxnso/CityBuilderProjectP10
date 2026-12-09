@@ -157,13 +157,15 @@ public class FishAI : MonoBehaviour
             //wat een mooie code jajaja
         }
         
-        transform.Rotate(0f, 0f, 180f);
+        // transform.Rotate(0f, 0f, 180f);
 
-        for(int i = 0; i < 50; i++)
-        {
-            transform.position += Vector3.up * 20f;
-            yield return new WaitForFixedUpdate();
-        }
+        // for(int i = 0; i < 50; i++)
+        // {
+        //     transform.position += Vector3.up * 20f;
+        //     yield return new WaitForFixedUpdate();
+        // }
+
+        yield return new WaitForSeconds(0.2f);
 
         Destroy(gameObject);
     }
