@@ -168,6 +168,10 @@ public class FishGameManager : MonoBehaviour
 
     public void ShowStatScreen(EndGameFishStats e)
     {
+        //round on that thang
+        e.XPgained = Mathf.CeilToInt(e.XPgained);
+        e.foodGained = Mathf.FloorToInt(e.foodGained);
+
         //fixes weird bug jaja
         if(hasGameEndedAlready) return;
         hasGameEndedAlready = true;
