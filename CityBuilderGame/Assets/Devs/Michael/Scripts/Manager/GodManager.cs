@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 
 public class GodManager : MonoBehaviour
@@ -22,7 +21,7 @@ public class GodManager : MonoBehaviour
     private void SeaMode()
     {
         // door lopen door de cleaningBuilding en elke checken, daarvan de currenteffiency naar 1.2f;
-        for (int i = 0; i < placedBuildingList.cleaningHuts.Count; i++) 
+        for (int i = 0; i < placedBuildingList.cleaningHuts.Count; i++)
         {
             CleaningBuilding cleaningBuilding = placedBuildingList.cleaningHuts[i];
             cleaningBuilding.currentEfficiency = 120;
@@ -42,14 +41,14 @@ public class GodManager : MonoBehaviour
         for (int i = 0; i < placedBuildingList.fishingHuts.Count; i++)
         {
             FishingHut fishingHut = placedBuildingList.fishingHuts[i];
-            fishingHut.currentEfficiency = 120; 
+            fishingHut.currentEfficiency = 120;
 
             fishingHut = null;
         }
 
         // efficiency van food storage / building +20%
     }
-    private void FertilityMode() 
+    private void FertilityMode()
     {
         for (int i = 0; i < placedBuildingList.residentHouses.Count; i++)
         {

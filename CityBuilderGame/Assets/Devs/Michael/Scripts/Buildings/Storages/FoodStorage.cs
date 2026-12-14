@@ -1,56 +1,54 @@
-using UnityEngine;
-
 public class FoodStorage : StoragesBase
 {
-
-    private int foodCapacity;
-    private int maxCapacity = 100;
-
-    private void Update()
-    {
-        currentStorage = CityStatsManager.instance.food;
-    }
     private void Start()
     {
-        currentStorage = CityStatsManager.instance.food;
         maxAmountStorage = 250;
+
+        var rm = CityStatsManager.Instance;
+        rm.SetCapacity(ResourceType.Food, maxAmountStorage);
+        currentStorage = rm.Get(ResourceType.Food);
+
+        rm.OnResourceChanged += HandleResourceChanged;
+    }
+
+    private void OnDestroy()
+    {
+        if (CityStatsManager.Instance != null)
+            CityStatsManager.Instance.OnResourceChanged -= HandleResourceChanged;
+    }
+
+    private void HandleResourceChanged(ResourceType type, int amount)
+    {
+        if (type == ResourceType.Food)
+            currentStorage = amount;
     }
 
     public override void OnBuildingClicked()
     {
         base.OnBuildingClicked();
-        // Additional logic specific to the cleaning building when clicked
         bigTabUI.SetActive(true);
     }
 
     public override void OnBuildingPlaced()
     {
         base.OnBuildingPlaced();
-        // Additional logic specific to the fishing building when placed
-
     }
 
     public override void OnBuildingMoved()
     {
         base.OnBuildingMoved();
-        // Additional logic specific to the cleaning building when moved
-
     }
 
     public override void OnBuildingUpgraded()
     {
-        //Upgrade the building, make it more efficient, etc
-        //Sounds, animations, etc
         storageLevel++;
-        if (storageLevel == 3)
-        {
-            maxAmountStorage *= 2;
-            upgradeButton.SetActive(false);
-        }
-        else if (storageLevel == 2)
-        {
-            maxAmountStorage *= 2;
-        }
-    }
 
+        if (storageLevel == 2 || storageLevel == 3)
+            maxAmountStorage *= 2;
+
+        if (storageLevel >= 3)
+            upgradeButton.SetActive(false);
+
+        CityStatsManager.Instance.SetCapacity(ResourceType.Food, maxAmountStorage);
+    }
 }

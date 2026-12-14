@@ -2,25 +2,14 @@ using UnityEngine;
 
 public class ResidentHouse : BuildingBase
 {
+    protected override ResourceType ProducedResource => ResourceType.Bamboo; //Temporary, change to a new ResourceType for population when implemented
 
     public int population = 4;
-    
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     public override void OnBuildingClicked()
     {
         base.OnBuildingClicked();
         // Additional logic specific to the cleaning building when clicked
-        bigTabUI.SetActive(true);
+        CollectButton.SetActive(true);
         Debug.Log("ResidentHouse clicked!");
     }
 
@@ -45,7 +34,7 @@ public class ResidentHouse : BuildingBase
 
         if (buildingLevel >= 4)
         {
-            upgradeButton.SetActive(false);
+            ManageButton.SetActive(false);
             population = 24;
         }
         else if (buildingLevel >= 3)
@@ -58,5 +47,11 @@ public class ResidentHouse : BuildingBase
         }
 
         buildingLevel++;
+    }
+
+    public override void CollectItem()
+    {
+        base.CollectItem();
+        //Update in game UI to display the correct count of this building produces
     }
 }

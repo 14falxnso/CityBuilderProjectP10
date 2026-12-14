@@ -1,11 +1,12 @@
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class TrawlingNet : BuildingBase
 {
+    protected override ResourceType ProducedResource => ResourceType.Bamboo; //Temporary, change to a new ResourceType for whatever when implemented
+
     private float countTime;
     [SerializeField] private float radius = 1f;
 
@@ -13,9 +14,7 @@ public class TrawlingNet : BuildingBase
     private int metalCapacity;
     private int woodCapacity;
 
-    private int maxCapacity;
-
-    private string[] materials = {"Bamboo", "Metal", "Wood"};
+    private string[] materials = { "Bamboo", "Metal", "Wood" };
 
     [Header("Notificatie")]
     [SerializeField] private GameObject notificationUI;
@@ -33,7 +32,7 @@ public class TrawlingNet : BuildingBase
     {
         base.OnBuildingClicked();
         // Additional logic specific to the trawling building when clicked
-        bigTabUI.SetActive(true);
+        CollectButton.SetActive(true);
         Debug.Log("TrawlingNet clicked!");
     }
 
@@ -59,39 +58,13 @@ public class TrawlingNet : BuildingBase
 
         if (buildingLevel >= 3)
         {
-            upgradeButton.SetActive(false);
-        }
-    }
-
-    private void CatchResources()
-    {
-        Collider[] resources = Physics.OverlapSphere(transform.position, radius);
-
-        foreach (Collider resource in resources)
-        {
-            // krijgt resources en word toegevoegd
-            switch (resource.tag)
-            {
-                case "Bamboo":
-                    CityStatsManager.instance.bamboo++;
-                    break;
-                case "Metal":
-                    CityStatsManager.instance.metal++;
-                    break;
-                case "Wood":
-                    CityStatsManager.instance.wood++;
-                    break;
-                default:
-                    continue; // geen resource, niet destroyen
-            }
-            Debug.Log("Ragbaarobject: " +  resource.tag);
-            Destroy(resource.gameObject);
+            ManageButton.SetActive(false);
         }
     }
 
     private void RandomizedMaterialCollector()
     {
-        if ( bambooCapacity <= maxCapacity || metalCapacity <= maxCapacity || woodCapacity <= maxCapacity)
+        if (bambooCapacity <= maxCapacity || metalCapacity <= maxCapacity || woodCapacity <= maxCapacity)
         {
             if (countTime >= 7) // later veranderd worden???
             {
@@ -114,11 +87,12 @@ public class TrawlingNet : BuildingBase
             }
 
             countTime = 0;
-        } else
+        }
+        else
         {
             ShowNotification();
             Debug.Log("kan niet gedaan worden");
-            
+
         }
     }
 

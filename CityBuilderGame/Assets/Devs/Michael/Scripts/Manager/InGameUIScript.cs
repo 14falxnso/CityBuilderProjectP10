@@ -10,15 +10,38 @@ public class InGameUIScript : MonoBehaviour
     [SerializeField] private TextMeshProUGUI bambooAmountText;
     [SerializeField] private TextMeshProUGUI foodAmountText;
 
-    //[Header("Script link")]
-    //[SerializeField] private playerscript player;
-
-    private void UpdateText()
+    private void OnEnable()
     {
-        //levelAmountText.text = player.level;
-        //populationAmountText.text = player.population;
-        //stoneAmountText.text = player.stone;
-        //bambooAmountText.text = player.bamboo;
-        //bladAmountText.text = player.blad;
+        var rm = CityStatsManager.Instance;
+        rm.OnResourceChanged += HandleResourceChanged;
+        rm.OnPopulationChanged += HandlePopulationChanged;
+        rm.OnLevelChanged += HandleLevelChanged;
+
+        HandleLevelChanged(rm.Level);
+        HandlePopulationChanged(rm.Population);
+        foreach (ResourceType type in System.Enum.GetValues(typeof(ResourceType)))
+            HandleResourceChanged(type, rm.Get(type));
     }
+
+    private void OnDisable()
+    {
+        var rm = CityStatsManager.Instance;
+        if (rm == null) return;
+        rm.OnResourceChanged -= HandleResourceChanged;
+        rm.OnPopulationChanged -= HandlePopulationChanged;
+        rm.OnLevelChanged -= HandleLevelChanged;
+    }
+
+    private void HandleResourceChanged(ResourceType type, int amount)
+    {
+        switch (type)
+        {
+            case ResourceType.Stone: stoneAmountText.text = amount.ToString(); break;
+            case ResourceType.Bamboo: bambooAmountText.text = amount.ToString(); break;
+            case ResourceType.Food: foodAmountText.text = amount.ToString(); break;
+        }
+    }
+
+    private void HandlePopulationChanged(int amount) => populationAmountText.text = amount.ToString();
+    private void HandleLevelChanged(int level) => levelAmountText.text = level.ToString();
 }

@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class CleaningBuilding : BuildingBase
 {
+
+    protected override ResourceType ProducedResource => ResourceType.Bamboo; //Temporary, change to a new ResourceType for population when implemented
+
     private float countTime;
 
     [SerializeField] private float radius = 5f;
@@ -11,18 +14,18 @@ public class CleaningBuilding : BuildingBase
 
     [SerializeField] private GameObject waterObject;
 
-    
-    
+
+
 
     private void Start()
     {
-        statisticsUI.SetActive(true);
-        bigTabUI.SetActive(false);
+        UpgradeButton.SetActive(true);
+        CollectButton.SetActive(false);
     }
     private void Update()
     {
         countTime += Time.deltaTime;
-        if (countTime >= 20 ) // je moet het wel bijhouden
+        if (countTime >= 20) // je moet het wel bijhouden
         {
             currentEfficiency -= 1;
             if (currentEfficiency < 0)
@@ -31,20 +34,20 @@ public class CleaningBuilding : BuildingBase
             }
         }
     }
-    public override void BuildingUse()
-    {
-        // Implement the specific logic for the cleaning building's use
-        Debug.Log("Cleaning building is being used!");
-        // Add cleaning logic here, such as cleaning in radius
+    //public override void BuildingUse()
+    //{
+    //    // Implement the specific logic for the cleaning building's use
+    //    Debug.Log("Cleaning building is being used!");
+    //    // Add cleaning logic here, such as cleaning in radius
 
-        CleanArea();
-    }
+    //    CleanArea();
+    //}
 
     public override void OnBuildingClicked()
     {
         base.OnBuildingClicked();
         // Additional logic specific to the cleaning building when clicked
-        bigTabUI.SetActive(true);
+        CollectButton.SetActive(true);
         Debug.Log("Cleaning building clicked!");
     }
 
@@ -70,7 +73,7 @@ public class CleaningBuilding : BuildingBase
 
         if (buildingLevel >= 3)
         {
-            upgradeButton.SetActive(false);
+            ManageButton.SetActive(false);
         }
     }
 

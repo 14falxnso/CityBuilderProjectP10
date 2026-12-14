@@ -2,12 +2,13 @@ using UnityEngine;
 
 public class ResearchHut : BuildingBase
 {
-    // 
+    protected override ResourceType ProducedResource => ResourceType.Bamboo; //Temporary, change to a new ResourceType for population when implemented
+
     public override void OnBuildingClicked()
     {
         base.OnBuildingClicked();
         // Additional logic specific to the cleaning building when clicked
-        bigTabUI.SetActive(true);
+        CollectButton.SetActive(true);
         Debug.Log("ResidentHut clicked!");
     }
 
@@ -33,7 +34,7 @@ public class ResearchHut : BuildingBase
 
         if (buildingLevel >= 3)
         {
-            upgradeButton.SetActive(false);
+            ManageButton.SetActive(false);
         }
     }
 
