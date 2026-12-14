@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
@@ -15,5 +16,16 @@ public class MainMenu : MonoBehaviour
     {
         settingsOpen = !settingsOpen;
         settingUiHolder.SetActive(settingsOpen);
+    }
+
+    public void StartGame()
+    {
+        //dit moet nog goed gezet worden
+        SceneManager.LoadScene(0);
+    }
+
+    public void QuitGame()
+    {
+        Application.Quit();
     }
 }
