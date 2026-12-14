@@ -20,7 +20,7 @@ public abstract class BuildingBase : MonoBehaviour
 
     protected virtual void Awake()
     {
-        if (statisticsUI != null) statisticsUI.SetActive(false);
+        if (statisticsUI != null) statisticsUI.SetActive(true);
         if (bigTabUI != null) bigTabUI.SetActive(false);
 
         if (upgradeButton != null)
