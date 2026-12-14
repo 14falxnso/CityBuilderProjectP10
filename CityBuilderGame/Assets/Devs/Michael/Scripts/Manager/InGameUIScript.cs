@@ -8,7 +8,7 @@ public class InGameUIScript : MonoBehaviour
     [SerializeField] private TextMeshProUGUI populationAmountText;
     [SerializeField] private TextMeshProUGUI stoneAmountText;
     [SerializeField] private TextMeshProUGUI bambooAmountText;
-    [SerializeField] private TextMeshProUGUI bladAmountText;
+    [SerializeField] private TextMeshProUGUI foodAmountText;
 
     //[Header("Script link")]
     //[SerializeField] private playerscript player;
