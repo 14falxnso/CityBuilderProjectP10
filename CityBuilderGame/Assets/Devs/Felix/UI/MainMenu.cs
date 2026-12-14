@@ -7,9 +7,13 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject settingUiHolder;
     [SerializeField] private bool settingsOpen = false;
 
+    private Animator animator;
+
     void Start()
     {
         if(settingUiHolder.activeSelf) settingUiHolder.SetActive(false);
+
+        animator = GetComponent<Animator>();
     }
 
     public void ToggleSettings()
@@ -21,11 +25,16 @@ public class MainMenu : MonoBehaviour
     public void StartGame()
     {
         //dit moet nog goed gezet worden
-        SceneManager.LoadScene(0);
+        animator.SetBool("Play", true);
     }
 
     public void QuitGame()
     {
         Application.Quit();
+    }
+
+    public void SwitchToMainScene()
+    {
+        SceneManager.LoadScene(0);
     }
 }
