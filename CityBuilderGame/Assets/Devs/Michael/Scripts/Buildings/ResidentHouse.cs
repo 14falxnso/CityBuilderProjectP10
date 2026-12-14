@@ -46,6 +46,15 @@ public class ResidentHouse : BuildingBase
         if (buildingLevel >= 4)
         {
             upgradeButton.SetActive(false);
+            population = 24;
+        }
+        else if (buildingLevel >= 3)
+        {
+            population = 14;
+        }
+        else if (buildingLevel >= 2)
+        {
+            population = 8;
         }
 
         buildingLevel++;

@@ -8,6 +8,11 @@ public class MetalStorage : StoragesBase
         maxAmountStorage = 250;
     }
 
+    private void Update()
+    {
+        currentStorage = CityStatsManager.instance.metal;
+    }
+
     public override void OnBuildingClicked()
     {
         base.OnBuildingClicked();

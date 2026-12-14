@@ -1,9 +1,33 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TrawlingNet : BuildingBase
 {
     private float countTime;
     [SerializeField] private float radius = 1f;
+
+    private int bambooCapacity;
+    private int metalCapacity;
+    private int woodCapacity;
+
+    private int maxCapacity;
+
+    private string[] materials = {"Bamboo", "Metal", "Wood"};
+
+    [Header("Notificatie")]
+    [SerializeField] private GameObject notificationUI;
+    [SerializeField] private TextMeshProUGUI notificationTextUI;
+
+    [SerializeField] private Button collectButton;
+
+
+    private void Update()
+    {
+        countTime += Time.deltaTime;
+    }
 
     public override void OnBuildingClicked()
     {
@@ -63,5 +87,46 @@ public class TrawlingNet : BuildingBase
             Debug.Log("Ragbaarobject: " +  resource.tag);
             Destroy(resource.gameObject);
         }
+    }
+
+    private void RandomizedMaterialCollector()
+    {
+        if ( bambooCapacity <= maxCapacity || metalCapacity <= maxCapacity || woodCapacity <= maxCapacity)
+        {
+            if (countTime >= 7) // later veranderd worden???
+            {
+                int randomMaterial = Random.Range(0, materials.Length);
+                switch (randomMaterial)
+                {
+                    case 0:
+                        bambooCapacity++;
+                        break;
+                    case 1:
+                        metalCapacity++;
+                        break;
+                    case 2:
+                        woodCapacity++;
+                        break;
+                    default:
+                        break;
+                }
+                randomMaterial = 0;
+            }
+
+            countTime = 0;
+        } else
+        {
+            ShowNotification();
+            Debug.Log("kan niet gedaan worden");
+            
+        }
+    }
+
+    IEnumerator ShowNotification()
+    {
+        notificationUI.SetActive(true);
+        notificationTextUI.text = "Can't collect materials";
+        yield return new WaitForSeconds(2);
+        notificationUI.SetActive(false);
     }
 }

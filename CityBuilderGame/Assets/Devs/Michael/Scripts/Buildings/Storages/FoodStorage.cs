@@ -2,6 +2,14 @@ using UnityEngine;
 
 public class FoodStorage : StoragesBase
 {
+
+    private int foodCapacity;
+    private int maxCapacity = 100;
+
+    private void Update()
+    {
+        currentStorage = CityStatsManager.instance.food;
+    }
     private void Start()
     {
         currentStorage = CityStatsManager.instance.food;
@@ -44,4 +52,5 @@ public class FoodStorage : StoragesBase
             maxAmountStorage *= 2;
         }
     }
+
 }

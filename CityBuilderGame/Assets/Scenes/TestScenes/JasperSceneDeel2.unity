@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   gridSystem: {fileID: 1572995533}
-  gebouwOmTeBouwen: {fileID: 11400000, guid: 794cd4a0757e59341aa859c7a52000c2, type: 2}
+  buildingToBuild: {fileID: 11400000, guid: ae04074de607b374d834ebd4b0c4b560, type: 2}
   isInBuildingMode: 1
   toggleKey: 98
   blockClicksOverUI: 1
@@ -1283,6 +1283,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::gridSystem
   groundTilemap: {fileID: 1447146143}
   buildingTilemap: {fileID: 177323289}
+  buildingParent: {fileID: 0}
   requireGroundTile: 0
   footprintTolerance: 0.1
   buildModeVisual: {fileID: 1867554990698564413, guid: f9019607b734b4147af710db904f3d81, type: 3}
