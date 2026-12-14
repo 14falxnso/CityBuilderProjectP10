@@ -1,4 +1,6 @@
+using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -69,6 +71,22 @@ public class SettingsUI : MonoBehaviour
         save.Settings = settings;
 
         Debug.Log("settings saved!!!!!");
+
+        StartCoroutine(ShowIsSaved());
+        saveButton.interactable = false;
+    }
+
+    private IEnumerator ShowIsSaved()
+    {
+        TextMeshProUGUI t = saveButton.GetComponentInChildren<TextMeshProUGUI>();
+
+        string s  = t.text;
+
+        t.text = "SAVED!";
+
+        yield return new WaitForSeconds(0.2f);
+        
+        t.text = s;
     }
 }
 
