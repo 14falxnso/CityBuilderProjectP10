@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -10,10 +11,13 @@ public class GridSystem : MonoBehaviour
         public Vector3Int Origin;
         public TileBase Tile;
         public Vector3Int[] Cells;
+        public GameObject InstanceObject;   // spawned prefab (can be null)
+        public BuildingBase Instance;       // BuildingBase found on it (can be null)
     }
 
     [SerializeField] private Tilemap groundTilemap;
     [SerializeField] private Tilemap buildingTilemap;
+    [SerializeField] private Transform buildingParent;   // spawned building prefabs become children of this
 
     [SerializeField] private bool requireGroundTile = true;
     [SerializeField, Range(0f, 0.5f)] private float footprintTolerance = 0.1f;
@@ -32,7 +36,7 @@ public class GridSystem : MonoBehaviour
     private void Awake()
     {
         if (groundTilemap == null) groundTilemap = GetComponentInChildren<Tilemap>();
-        if (groundTilemap == null) groundTilemap = FindFirstObjectByType<Tilemap>();
+        if (groundTilemap == null) groundTilemap = FindAnyObjectByType<Tilemap>();
 
         if (groundTilemap == null)
         {
@@ -115,18 +119,83 @@ public class GridSystem : MonoBehaviour
         return true;
     }
 
-    public bool Place(TileBase tile, Vector3Int origin)
+    public bool Place(BuildingData data, Vector3Int origin)
+    {
+        if (data == null)
+        {
+            Debug.LogError("GridSystem.Place: BuildingData is null. Assign it on the Player.", this);
+            return false;
+        }
+
+        Placement placement = PlaceTile(data.tile, origin);
+        if (placement == null) return false;
+
+        if (data.prefab != null)
+            SpawnBuilding(data.prefab, placement);
+
+        return true;
+    }
+
+    private void SpawnBuilding(GameObject prefab, Placement placement)
+    {
+        GameObject host = buildingTilemap.GetInstantiatedObject(placement.Origin);
+
+        if (host == null)
+        {
+            // The tilemap can create its tile object a moment after SetTile, so try again next frame.
+            StartCoroutine(SpawnNextFrame(prefab, placement));
+            return;
+        }
+
+        AttachBuilding(prefab, placement, host.transform);
+    }
+
+    private IEnumerator SpawnNextFrame(GameObject prefab, Placement placement)
+    {
+        yield return null;
+
+        if (!placements.TryGetValue(placement.Origin, out Placement current) || current != placement) yield break;
+
+        GameObject host = buildingTilemap.GetInstantiatedObject(placement.Origin);
+        Transform parent = host != null ? host.transform : (buildingParent != null ? buildingParent : buildingTilemap.transform);
+
+        if (host == null)
+            Debug.LogWarning("GridSystem: tile has no spawned GameObject. Set the 'Game Object' slot on the tile asset. Using fallback parent.", this);
+
+        AttachBuilding(prefab, placement, parent);
+    }
+
+    private void AttachBuilding(GameObject prefab, Placement placement, Transform parent)
+    {
+        GameObject instance = Instantiate(prefab, parent);
+        instance.transform.localPosition = Vector3.zero;
+        instance.transform.localRotation = Quaternion.identity;
+
+        placement.InstanceObject = instance;
+
+        // Optional: hook up BuildingBase if the prefab has one (on the root or a child)
+        BuildingBase building = instance.GetComponentInChildren<BuildingBase>(true);
+        placement.Instance = building;
+
+        if (building != null)
+        {
+            building.Placement = placement;
+            building.OnBuildingPlaced();
+        }
+    }
+
+    private Placement PlaceTile(TileBase tile, Vector3Int origin)
     {
         if (tile == null)
         {
-            Debug.LogError("GridSystem.Place: tile is null. Assign the building tile on the Player.", this);
-            return false;
+            Debug.LogError("GridSystem.Place: tile is null. Assign a tile on the BuildingData.", this);
+            return null;
         }
 
         if (!CanPlace(tile, origin, out string reason))
         {
             Debug.Log($"Can't place: {reason}", this);
-            return false;
+            return null;
         }
 
         Vector3Int[] offsets = GetOffsets(tile);
@@ -138,13 +207,15 @@ public class GridSystem : MonoBehaviour
         var placement = new Placement { Origin = origin, Tile = tile, Cells = cells };
         foreach (Vector3Int c in cells) placements[c] = placement;
 
-        return true;
+        return placement;
     }
 
     public bool Remove(Vector3Int cell)
     {
         if (placements.TryGetValue(cell, out Placement placement))
         {
+            if (placement.InstanceObject != null) Destroy(placement.InstanceObject);
+
             buildingTilemap.SetTile(placement.Origin, null);
             foreach (Vector3Int c in placement.Cells) placements.Remove(c);
             return true;

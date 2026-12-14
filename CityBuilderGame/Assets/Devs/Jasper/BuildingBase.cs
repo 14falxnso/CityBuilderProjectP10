@@ -1,10 +1,10 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public abstract class BuildingBase : MonoBehaviour
 {
     public int TimeBetweenActivations = 10;
-    private int currentTimer = 0;
 
     [Header("UI Info")]
     public GameObject statisticsUI;
@@ -12,9 +12,24 @@ public abstract class BuildingBase : MonoBehaviour
     public GameObject upgradeButton;
 
     [Range(0, 150)] // 100 is normaal, 150 is ff als max
-    public int currentEfficiency = 0;
+    public int currentEfficiency = 100;
 
     public int buildingLevel = 1;
+
+    public GridSystem.Placement Placement { get; set; }
+
+    protected virtual void Awake()
+    {
+        if (statisticsUI != null) statisticsUI.SetActive(false);
+        if (bigTabUI != null) bigTabUI.SetActive(false);
+
+        if (upgradeButton != null)
+        {
+            Button btn = upgradeButton.GetComponent<Button>();
+            if (btn != null) btn.onClick.AddListener(UpgradeBuilding);
+        }
+    }
+
     private void Start()
     {
         StartCoroutine(DelayAction());
@@ -23,7 +38,6 @@ public abstract class BuildingBase : MonoBehaviour
     virtual public void OnBuildingClicked()
     {
         OpenBuildingDetailTab(); //OPENT DE GAVE UI
-
     }
 
     virtual public void OnBuildingPlaced()
@@ -50,11 +64,20 @@ public abstract class BuildingBase : MonoBehaviour
         //Sounds, animations, etc
     }
 
+    public void UpgradeBuilding()
+    {
+        buildingLevel++;
+        OnBuildingUpgraded();
+    }
+
     public void OpenBuildingDetailTab()
     {
+        if (statisticsUI == null || bigTabUI == null) return;
+
         if (statisticsUI.activeSelf)
         {
-            bigTabUI.SetActive(!statisticsUI.activeSelf);
+            statisticsUI.SetActive(false);
+            bigTabUI.SetActive(true);
         }
         else
         {
@@ -63,16 +86,26 @@ public abstract class BuildingBase : MonoBehaviour
         }
     }
 
+    public void CloseBuildingUI()
+    {
+        if (statisticsUI != null) statisticsUI.SetActive(false);
+        if (bigTabUI != null) bigTabUI.SetActive(false);
+    }
+
     IEnumerator DelayAction()
     {
         while (true)
         {
+            if (currentEfficiency <= 0)
+            {
+                yield return null; // efficiency 0 = building is paused, check again next frame
+                continue;
+            }
+
+            float efficiency = currentEfficiency / 100f;
+            yield return new WaitForSeconds(TimeBetweenActivations / efficiency);
+
             BuildingUse();
-            yield return new WaitForSeconds(TimeBetweenActivations / (currentEfficiency / 100)); //This will make the building use faster if the efficiency is higher
         }
     }
 }
-
-
-
-

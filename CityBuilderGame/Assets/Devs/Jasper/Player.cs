@@ -1,12 +1,11 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.Tilemaps;
 
 public class Player : MonoBehaviour
 {
     [SerializeField] private GridSystem gridSystem;
-    [SerializeField] private TileBase gebouwOmTeBouwen;
+    [SerializeField] private BuildingData buildingToBuild;
 
     [SerializeField] private bool isInBuildingMode = false;
     [SerializeField] private KeyCode toggleKey = KeyCode.B;
@@ -15,6 +14,7 @@ public class Player : MonoBehaviour
     [SerializeField] private bool showPreview = true;
 
     public event Action<GridSystem.Placement> BuildingClicked;
+    public event Action BuildingDeselected;
 
     private Camera cam;
     private Vector3Int lastPreviewCell = new Vector3Int(int.MinValue, int.MinValue, 0);
@@ -33,12 +33,18 @@ public class Player : MonoBehaviour
         }
     }
 
+    public void SetBuildingToBuild(BuildingData data)
+    {
+        buildingToBuild = data;
+        previewDirty = true;
+    }
+
     private void Start()
     {
         cam = Camera.main;
 
         if (gridSystem == null)
-            gridSystem = FindFirstObjectByType<GridSystem>();
+            gridSystem = FindAnyObjectByType<GridSystem>();
 
         if (gridSystem == null)
         {
@@ -74,7 +80,7 @@ public class Player : MonoBehaviour
         gridSystem.SetBuildingMode(isInBuildingMode);
         previewDirty = true;
 
-        if (isInBuildingMode) SelectedBuilding = null;
+        if (isInBuildingMode) Deselect();
     }
 
     private void HandleBuilding()
@@ -88,7 +94,7 @@ public class Player : MonoBehaviour
 
         if (Input.GetMouseButtonDown(0))
         {
-            if (gridSystem.Place(gebouwOmTeBouwen, cell))
+            if (gridSystem.Place(buildingToBuild, cell))
                 previewDirty = true;
         }
         else if (Input.GetMouseButtonDown(1))
@@ -97,11 +103,11 @@ public class Player : MonoBehaviour
                 previewDirty = true;
         }
 
-        if (showPreview && (previewDirty || cell != lastPreviewCell))
+        if (showPreview && buildingToBuild != null && (previewDirty || cell != lastPreviewCell))
         {
             lastPreviewCell = cell;
             previewDirty = false;
-            gridSystem.ShowPreview(gebouwOmTeBouwen, cell);
+            gridSystem.ShowPreview(buildingToBuild.tile, cell);
         }
     }
 
@@ -111,11 +117,31 @@ public class Player : MonoBehaviour
         if (IsBlockedByUI()) return;
         if (!TryGetMouseCell(out Vector3Int cell)) return;
 
-        if (!gridSystem.TryGetPlacement(cell, out GridSystem.Placement placement)) return;
+        if (!gridSystem.TryGetPlacement(cell, out GridSystem.Placement placement))
+        {
+            Deselect(); // clicked empty ground
+            return;
+        }
 
-        SelectedBuilding = placement;
+        if (placement != SelectedBuilding)
+        {
+            Deselect();
+            SelectedBuilding = placement;
+        }
+
+        if (placement.Instance != null) placement.Instance.OnBuildingClicked();
+
         Debug.Log($"Selected building at {placement.Origin} ({placement.Tile.name})");
         BuildingClicked?.Invoke(placement);
+    }
+
+    private void Deselect()
+    {
+        if (SelectedBuilding == null) return;
+
+        if (SelectedBuilding.Instance != null) SelectedBuilding.Instance.CloseBuildingUI();
+        SelectedBuilding = null;
+        BuildingDeselected?.Invoke();
     }
 
     private bool TryGetMouseCell(out Vector3Int cell)

@@ -1,7 +1,6 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Playables;
 
 public class FishingHut : BuildingBase
 {
@@ -14,6 +13,13 @@ public class FishingHut : BuildingBase
     [Header("Notificatie")]
     [SerializeField] private GameObject notificationUI;
     [SerializeField] private TextMeshProUGUI notificationTextUI;
+
+    private void Start()
+    {
+        StartCoroutine(UseBuidling());
+        foodCapacity = 0;
+        maxCapacity = 10;
+    }
     private void Update()
     {
         countTime += Time.deltaTime;
@@ -53,36 +59,28 @@ public class FishingHut : BuildingBase
         }
     }
 
-    private void CatchFood()
-    {
-        Collider[] objectsInRadius = Physics.OverlapSphere(transform.position, radius);
-
-        foreach (Collider food in objectsInRadius)
-        {
-            if (!food.CompareTag("Food")) continue;
-
-            foodCapacity++;
-            //CityStatsManager.instance.food++;
-            Destroy(food.gameObject);
-        }
-    }
-
     private void CollectFood() // zonder visuals
     {
         if (foodCapacity <= maxCapacity)
         {
-            if (countTime >= 7)
-            {
-                foodCapacity++;
-            }
-        } else
+            Debug.Log("Fih gevangen!");
+            foodCapacity++;
+        }
+        else
         {
             ShowNotification();
         }
-        countTime = 0;
+
     }
 
-
+    IEnumerator UseBuidling()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(7f);
+            CollectFood();
+        }
+    }
 
     IEnumerator ShowNotification()
     {
