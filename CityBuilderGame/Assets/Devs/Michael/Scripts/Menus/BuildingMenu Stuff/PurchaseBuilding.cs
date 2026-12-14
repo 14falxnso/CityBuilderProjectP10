@@ -1,7 +1,5 @@
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class PurchaseBuilding : MonoBehaviour
 {
@@ -14,7 +12,7 @@ public class PurchaseBuilding : MonoBehaviour
 
     [Header("Building Info")]
     [SerializeField] private TextMeshProUGUI dataText;
-    [SerializeField] private BuildingSriptable buildingObject;
+    [SerializeField] private BuildingData buildingObject;
 
     [Header("Purchase Info")]
     private bool purchasedBuilding = false;
@@ -78,7 +76,7 @@ public class PurchaseBuilding : MonoBehaviour
     private void AddBuildingToPlayerInventory() // vervang de tijdelijke list door de player inventory
     {
         //List<BuildingSriptable> testInventory;
-            
+
         //testInventory.Add( buildingObject ); 
     }
 
