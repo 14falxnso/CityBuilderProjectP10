@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TrawlingNet : BuildingBase
 {
@@ -19,6 +20,8 @@ public class TrawlingNet : BuildingBase
     [Header("Notificatie")]
     [SerializeField] private GameObject notificationUI;
     [SerializeField] private TextMeshProUGUI notificationTextUI;
+
+    [SerializeField] private Button collectButton;
 
 
     private void Update()
