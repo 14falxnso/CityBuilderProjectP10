@@ -1,3 +1,5 @@
+using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,10 +18,15 @@ public abstract class StoragesBase : MonoBehaviour
 
     public Image storageUI; // bg hoeft niet gekoppeld te worden
 
+    [Header("Notificatie")]
+    [SerializeField] private GameObject notificationUI;
+    [SerializeField] private TextMeshProUGUI notificationTextUI;
+
     virtual public void CheckForAmount()
     {
         if (currentStorage >= maxAmountStorage)
         {
+            ShowNotification();
             Debug.Log("kan niet toevoegen");
             currentStorage = maxAmountStorage;
         }
@@ -71,6 +78,14 @@ public abstract class StoragesBase : MonoBehaviour
     public void UpdateStorageUI()
     {
         storageUI.fillAmount = currentStorage / maxAmountStorage;
+    }
+
+    IEnumerator ShowNotification()
+    {
+        notificationUI.SetActive(true);
+        notificationTextUI.text = "Can't collect materials";
+        yield return new WaitForSeconds(2);
+        notificationUI.SetActive(false);
     }
 
 }

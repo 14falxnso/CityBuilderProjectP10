@@ -7,6 +7,10 @@ public class BambooStorage : StoragesBase
         currentStorage = CityStatsManager.instance.bamboo;
         maxAmountStorage = 250;
     }
+    private void Update()
+    {
+        currentStorage = CityStatsManager.instance.bamboo;
+    }
 
     public override void OnBuildingClicked()
     {

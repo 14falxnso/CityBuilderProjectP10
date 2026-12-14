@@ -1,9 +1,23 @@
+using System.Collections;
+using TMPro;
 using UnityEngine;
+using UnityEngine.Playables;
 
 public class FishingHut : BuildingBase
 {
     private float countTime;
     [SerializeField] private float radius = 1f;
+
+    private int foodCapacity;
+    private int maxCapacity;
+
+    [Header("Notificatie")]
+    [SerializeField] private GameObject notificationUI;
+    [SerializeField] private TextMeshProUGUI notificationTextUI;
+    private void Update()
+    {
+        countTime += Time.deltaTime;
+    }
 
     public override void OnBuildingClicked()
     {
@@ -47,8 +61,34 @@ public class FishingHut : BuildingBase
         {
             if (!food.CompareTag("Food")) continue;
 
-            CityStatsManager.instance.food++;
+            foodCapacity++;
+            //CityStatsManager.instance.food++;
             Destroy(food.gameObject);
         }
+    }
+
+    private void CollectFood() // zonder visuals
+    {
+        if (foodCapacity <= maxCapacity)
+        {
+            if (countTime >= 7)
+            {
+                foodCapacity++;
+            }
+        } else
+        {
+            ShowNotification();
+        }
+        countTime = 0;
+    }
+
+
+
+    IEnumerator ShowNotification()
+    {
+        notificationUI.SetActive(true);
+        notificationTextUI.text = "Can't collect materials";
+        yield return new WaitForSeconds(2);
+        notificationUI.SetActive(false);
     }
 }

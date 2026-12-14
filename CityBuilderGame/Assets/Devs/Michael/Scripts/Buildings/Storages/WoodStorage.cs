@@ -8,6 +8,10 @@ public class WoodStorage : StoragesBase
         maxAmountStorage = 250;
     }
 
+    private void Update()
+    {
+        currentStorage = CityStatsManager.instance.wood;
+    }
     public override void OnBuildingClicked()
     {
         base.OnBuildingClicked();
