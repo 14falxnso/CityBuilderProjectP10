@@ -127,6 +127,6 @@ public abstract class BuildingBase : MonoBehaviour
         if (currentCount <= 0) return;
         CityStatsManager.Instance.Add(ProducedResource, currentCount);
         currentCount = 0;
-        CloseBuildingUI();
+        //CloseBuildingUI();
     }
 }
