@@ -7,13 +7,13 @@ public class BuildingManager : MonoBehaviour
     [SerializeField] private GameObject buildingMenuUI;
     [SerializeField] private Button buildingMenuButton;
 
-    [Header("Script Links")]
-    [SerializeField] private GridSystem gridSystemScript;
+    //[Header("Script Links")]
+    //[SerializeField] private GridSystem gridSystemScript;
 
     private void Start()
     {
         buildingMenuUI.SetActive(false);
-        gridSystemScript.BuildingModeActive = false;
+        //gridSystemScript.BuildingModeActive = false;
     }
     private void Awake()
     {
@@ -27,12 +27,12 @@ public class BuildingManager : MonoBehaviour
         if (!buildingMenuUI.activeSelf)
         {
             buildingMenuUI.SetActive(true);
-            gridSystemScript.BuildingModeActive = true;
+            //gridSystemScript.BuildingModeActive = true;
         }
         else
         {
             buildingMenuUI.SetActive(false);
-            gridSystemScript.BuildingModeActive = false;
+            //gridSystemScript.BuildingModeActive = false;
         }
     }
 }

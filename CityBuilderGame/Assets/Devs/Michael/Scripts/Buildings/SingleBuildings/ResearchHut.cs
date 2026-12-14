@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class ResearchHut : BuildingBase
 {
-
+    // 
     public override void OnBuildingClicked()
     {
         base.OnBuildingClicked();

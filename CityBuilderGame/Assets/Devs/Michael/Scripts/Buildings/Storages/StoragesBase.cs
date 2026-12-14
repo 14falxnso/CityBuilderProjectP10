@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public abstract class StoragesBase : MonoBehaviour
 {
@@ -12,6 +13,8 @@ public abstract class StoragesBase : MonoBehaviour
     public GameObject statisticsUI;
     public GameObject bigTabUI;
     public GameObject upgradeButton;
+
+    public Image storageUI; // bg hoeft niet gekoppeld te worden
 
     virtual public void CheckForAmount()
     {
@@ -63,6 +66,11 @@ public abstract class StoragesBase : MonoBehaviour
             bigTabUI.SetActive(false);
             statisticsUI.SetActive(true);
         }
+    }
+
+    public void UpdateStorageUI()
+    {
+        storageUI.fillAmount = currentStorage / maxAmountStorage;
     }
 
 }

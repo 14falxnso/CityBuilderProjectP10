@@ -60,7 +60,7 @@ public class TrawlingNet : BuildingBase
                 default:
                     continue; // geen resource, niet destroyen
             }
-
+            Debug.Log("Ragbaarobject: " +  resource.tag);
             Destroy(resource.gameObject);
         }
     }
