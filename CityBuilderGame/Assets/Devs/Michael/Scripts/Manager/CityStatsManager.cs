@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public enum ResourceType { Metal, Bamboo, Food }
+public enum ResourceType { Metal, Bamboo, Food, Population, Wood }
 
 public class CityStatsManager : MonoBehaviour
 {

@@ -6,7 +6,7 @@ public class InGameUIScript : MonoBehaviour
     [Header("Texts")]
     [SerializeField] private TextMeshProUGUI levelAmountText;
     [SerializeField] private TextMeshProUGUI populationAmountText;
-    [SerializeField] private TextMeshProUGUI stoneAmountText;
+    [SerializeField] private TextMeshProUGUI metalAmountText;
     [SerializeField] private TextMeshProUGUI bambooAmountText;
     [SerializeField] private TextMeshProUGUI foodAmountText;
 
@@ -36,7 +36,7 @@ public class InGameUIScript : MonoBehaviour
     {
         switch (type)
         {
-            case ResourceType.Stone: stoneAmountText.text = amount.ToString(); break;
+            case ResourceType.Metal: metalAmountText.text = amount.ToString(); break;
             case ResourceType.Bamboo: bambooAmountText.text = amount.ToString(); break;
             case ResourceType.Food: foodAmountText.text = amount.ToString(); break;
         }

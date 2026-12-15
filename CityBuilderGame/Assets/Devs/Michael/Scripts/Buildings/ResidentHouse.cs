@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class ResidentHouse : BuildingBase
 {
-    protected override ResourceType ProducedResource => ResourceType.Bamboo; //Temporary, change to a new ResourceType for population when implemented
+    protected override ResourceType ProducedResource => ResourceType.Population;
 
     public int population = 4;
     public override void OnBuildingClicked()
@@ -16,6 +16,7 @@ public class ResidentHouse : BuildingBase
     public override void OnBuildingPlaced()
     {
         base.OnBuildingPlaced();
+        CityStatsManager.Instance.AddPopulation(population);
         // Additional logic specific to the fishing building when placed
         Debug.Log("ResidentHouse placed!");
     }
@@ -34,16 +35,19 @@ public class ResidentHouse : BuildingBase
 
         if (buildingLevel >= 4)
         {
-            ManageButton.SetActive(false);
+            UpgradeButton.SetActive(false);
             population = 24;
+            CityStatsManager.Instance.AddPopulation(population);
         }
         else if (buildingLevel >= 3)
         {
             population = 14;
+            CityStatsManager.Instance.AddPopulation(population);
         }
         else if (buildingLevel >= 2)
         {
             population = 8;
+            CityStatsManager.Instance.AddPopulation(population);
         }
 
         buildingLevel++;
@@ -51,7 +55,5 @@ public class ResidentHouse : BuildingBase
 
     public override void CollectItem()
     {
-        base.CollectItem();
-        //Update in game UI to display the correct count of this building produces
     }
 }

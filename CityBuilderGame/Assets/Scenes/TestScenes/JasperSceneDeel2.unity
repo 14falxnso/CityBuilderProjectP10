@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   gridSystem: {fileID: 1572995533}
-  buildingToBuild: {fileID: 11400000, guid: ae04074de607b374d834ebd4b0c4b560, type: 2}
+  buildingToBuild: {fileID: 11400000, guid: 459b295ad4526b74888eb09df5018b2c, type: 2}
   isInBuildingMode: 1
   toggleKey: 98
   blockClicksOverUI: 0
@@ -3954,7 +3954,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InGameUIScript
   levelAmountText: {fileID: 1269077870}
   populationAmountText: {fileID: 8141992290728846208}
-  stoneAmountText: {fileID: 1491066783759898032}
+  metalAmountText: {fileID: 1491066783759898032}
   bambooAmountText: {fileID: 456637656502768942}
   foodAmountText: {fileID: 6053884713969314884}
 --- !u!224 &6988076950616336332

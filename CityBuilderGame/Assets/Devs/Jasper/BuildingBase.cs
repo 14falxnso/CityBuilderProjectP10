@@ -8,7 +8,7 @@ public abstract class BuildingBase : MonoBehaviour
     public GameObject CollectButton;
     public GameObject ManageButton;
 
-    [Range(0, 150)] // 100 is normaal, 150 is ff als max
+    [Range(0, 150)]
     public int currentEfficiency = 100;
     public int buildingLevel = 1;
 
@@ -32,39 +32,22 @@ public abstract class BuildingBase : MonoBehaviour
         currentCount = 0;
         maxCapacity = 100;
     }
+
     virtual public void OnBuildingClicked()
     {
-        OpenBuildingDetailTab(); //OPENT DE GAVE UI
-    }
-
-    public bool OwnsUIObject(GameObject go)
-    {
-        return IsPartOf(go, UpgradeButton)
-            || IsPartOf(go, CollectButton)
-            || IsPartOf(go, ManageButton);
-    }
-
-    private static bool IsPartOf(GameObject go, GameObject root)
-    {
-        return root != null && go.transform.IsChildOf(root.transform);
+        OpenBuildingDetailTab();
     }
 
     virtual public void OnBuildingPlaced()
     {
-        //Audio effect ofzo?
-        //Koele animatie ofzo idk?
     }
 
     virtual public void OnBuildingMoved()
     {
-        //Audio effect ofzo?
-        //Koele animatie ofzo idk?
     }
 
     virtual public void OnBuildingUpgraded()
     {
-        //Upgrade the building, make it more efficient, etc
-        //Sounds, animations, etc
     }
 
     public void UpgradeBuilding()
@@ -82,9 +65,9 @@ public abstract class BuildingBase : MonoBehaviour
         }
     }
 
-    virtual public void CollectItem() // zonder visuals
+    virtual public void CollectItem()
     {
-        if (currentCount <= maxCapacity)
+        if (currentCount < maxCapacity)
         {
             Debug.Log("Item gevangen!");
             currentCount++;
@@ -93,11 +76,12 @@ public abstract class BuildingBase : MonoBehaviour
         {
             StartCoroutine(ShowNotification());
         }
-
     }
 
-    IEnumerator ShowNotification()
+    protected IEnumerator ShowNotification()
     {
+        if (notificationUI == null || notificationTextUI == null) yield break;
+
         notificationUI.SetActive(true);
         notificationTextUI.text = "Can't collect materials";
         yield return new WaitForSeconds(2);
@@ -107,27 +91,37 @@ public abstract class BuildingBase : MonoBehaviour
     public void OpenBuildingDetailTab()
     {
         if (UpgradeButton == null || CollectButton == null || ManageButton == null) return;
-        else
-        {
-            UpgradeButton.SetActive(true);
-            CollectButton.SetActive(true);
-            ManageButton.SetActive(true);
-        }
+
+        UpgradeButton.SetActive(true);
+        CollectButton.SetActive(true);
+        ManageButton.SetActive(true);
     }
 
     public void CloseBuildingUI()
     {
-        UpgradeButton.SetActive(false);
-        CollectButton.SetActive(false);
-        ManageButton.SetActive(false);
+        if (UpgradeButton != null) UpgradeButton.SetActive(false);
+        if (CollectButton != null) CollectButton.SetActive(false);
+        if (ManageButton != null) ManageButton.SetActive(false);
     }
 
-    public void CollectStoredItems()
+    virtual public void CollectStoredItems()
     {
         if (currentCount <= 0) return;
-        Debug.Log($"Collected {currentCount} {ProducedResource}");
-        CityStatsManager.Instance.Add(ProducedResource, currentCount);
-        currentCount = 0;
-        //CloseBuildingUI();
+        if (CityStatsManager.Instance == null) return;
+
+        int added = CityStatsManager.Instance.Add(ProducedResource, currentCount);
+        currentCount -= added;
+    }
+
+    public bool OwnsUIObject(GameObject go)
+    {
+        return IsPartOf(go, UpgradeButton)
+            || IsPartOf(go, CollectButton)
+            || IsPartOf(go, ManageButton);
+    }
+
+    private static bool IsPartOf(GameObject go, GameObject root)
+    {
+        return root != null && go.transform.IsChildOf(root.transform);
     }
 }
