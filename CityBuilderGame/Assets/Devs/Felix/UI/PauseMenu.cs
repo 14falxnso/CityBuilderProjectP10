@@ -5,9 +5,9 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private GameObject menu;
     [SerializeField] private bool state = false;
 
-    private void Start() {
-        PauseGame();
-    }
+    // private void Start() {
+    //     PauseGame();
+    // }
     
     public void PauseGame()
     {
