@@ -1,14 +1,16 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PurchaseBuilding : MonoBehaviour
 {
     [Header("UI Info")]
     [SerializeField] private TextMeshProUGUI buildingNameText;
     [SerializeField] private string buildingName;
-    [SerializeField] private Texture2D buildingTexture;
+    [SerializeField] private Sprite buildingTexture;
+    [SerializeField] private Image imageObject;
 
-    [SerializeField] private GameObject lockImage;
+    //[SerializeField] private GameObject lockImage;
 
     [Header("Building Info")]
     [SerializeField] private TextMeshProUGUI dataText;
@@ -31,9 +33,14 @@ public class PurchaseBuilding : MonoBehaviour
 
     // player inventory linken
 
+    [Header("Links")]
+    [SerializeField] private Player playerScript;
+
     private void Start()
     {
-        lockImage.SetActive(true);
+        //lockImage.SetActive(true);
+        imageObject.sprite = buildingTexture;
+        playerScript = FindAnyObjectByType<Player>();
     }
 
     private void Update()
@@ -45,20 +52,24 @@ public class PurchaseBuilding : MonoBehaviour
     {
 
         // tijdelijke resources -> moet later de player resources worden
-        int testCurrency1 = 100;
-        int testCurrency2 = 100;
-        int testCurrency3 = 100;
+        //int testCurrency1 = 100;
+        //int testCurrency2 = 100;
+        //int testCurrency3 = 100;
 
-        if (testCurrency1 >= currency1 && testCurrency2 >= currency2 && testCurrency3 >= currency3 && !lockImage.activeSelf) // i a o dusss dit moet ja ook vervangen wortden
-        {
-            testCurrency1 -= currency1;
-            testCurrency2 -= currency2;
-            testCurrency3 -= currency3;
+        //if (CityStatsManager.Instance.Level >= currency1 && testCurrency2 >= currency2 && testCurrency3 >= currency3 && !lockImage.activeSelf) // i a o dusss dit moet ja ook vervangen wortden
+        //{
+        //    testCurrency1 -= currency1;
+        //    testCurrency2 -= currency2;
+        //    testCurrency3 -= currency3;
 
-            AddBuildingToPlayerInventory();
-            purchasedBuilding = true;
-            Debug.Log("kopen maatje");
-        }
+        //    AddBuildingToPlayerInventory();
+        //    purchasedBuilding = true;
+        //    Debug.Log("kopen maatje");
+        //}
+        AddBuildingToPlayerInventory();
+        purchasedBuilding = true;
+        Debug.Log("kopen maatje");
+
         ShowNotification();
         UpdateText();
     }
@@ -69,15 +80,13 @@ public class PurchaseBuilding : MonoBehaviour
 
         if (testPlayerLevel >= buildingLevel)
         {
-            lockImage.SetActive(false);
+            //lockImage.SetActive(false);
         }
     }
 
     private void AddBuildingToPlayerInventory() // vervang de tijdelijke list door de player inventory
     {
-        //List<BuildingSriptable> testInventory;
-
-        //testInventory.Add( buildingObject ); 
+        playerScript.buildingToBuild = buildingObject;
     }
 
     private void UpdateText() // update de text 
