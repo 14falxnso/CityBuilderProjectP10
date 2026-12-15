@@ -155,8 +155,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 2630, y: 4}
-  m_SizeDelta: {x: 5570, y: 1432}
+  m_AnchoredPosition: {x: 2812, y: 4}
+  m_SizeDelta: {x: 3061, y: 1432}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!320 &76026015
 PlayableDirector:
