@@ -1,35 +1,13 @@
-using System.Collections;
-using TMPro;
 using UnityEngine;
 
 public class FishingHut : BuildingBase
 {
-    private float countTime;
-    [SerializeField] private float radius = 1f;
-
-    private int foodCapacity;
-    private int maxCapacity;
-
-    [Header("Notificatie")]
-    [SerializeField] private GameObject notificationUI;
-    [SerializeField] private TextMeshProUGUI notificationTextUI;
-
-    private void Start()
-    {
-        StartCoroutine(UseBuidling());
-        foodCapacity = 0;
-        maxCapacity = 10;
-    }
-    private void Update()
-    {
-        countTime += Time.deltaTime;
-    }
-
+    protected override ResourceType ProducedResource => ResourceType.Food;
     public override void OnBuildingClicked()
     {
         base.OnBuildingClicked();
         // Additional logic specific to the fishing building when clicked
-        bigTabUI.SetActive(true);
+        CollectButton.SetActive(true);
         Debug.Log("FishingHut clicked!");
     }
 
@@ -46,7 +24,6 @@ public class FishingHut : BuildingBase
         // Additional logic specific to the fishing building when moved
         Debug.Log("FishingHut moved!");
     }
-
     public override void OnBuildingUpgraded()
     {
         base.OnBuildingUpgraded();
@@ -55,38 +32,8 @@ public class FishingHut : BuildingBase
 
         if (buildingLevel >= 3)
         {
-            upgradeButton.SetActive(false);
+            UpgradeButton.SetActive(false);
         }
     }
 
-    private void CollectFood() // zonder visuals
-    {
-        if (foodCapacity <= maxCapacity)
-        {
-            Debug.Log("Fih gevangen!");
-            foodCapacity++;
-        }
-        else
-        {
-            ShowNotification();
-        }
-
-    }
-
-    IEnumerator UseBuidling()
-    {
-        while (true)
-        {
-            yield return new WaitForSeconds(7f);
-            CollectFood();
-        }
-    }
-
-    IEnumerator ShowNotification()
-    {
-        notificationUI.SetActive(true);
-        notificationTextUI.text = "Can't collect materials";
-        yield return new WaitForSeconds(2);
-        notificationUI.SetActive(false);
-    }
 }

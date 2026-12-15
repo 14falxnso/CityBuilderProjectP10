@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -15,6 +16,8 @@ public class Player : MonoBehaviour
 
     public event Action<GridSystem.Placement> BuildingClicked;
     public event Action BuildingDeselected;
+
+    private static readonly List<RaycastResult> uiHits = new List<RaycastResult>();
 
     private Camera cam;
     private Vector3Int lastPreviewCell = new Vector3Int(int.MinValue, int.MinValue, 0);
@@ -114,12 +117,13 @@ public class Player : MonoBehaviour
     private void HandleSelection()
     {
         if (!Input.GetMouseButtonDown(0)) return;
+        if (IsPointerOverSelectedBuildingUI()) return;
         if (IsBlockedByUI()) return;
         if (!TryGetMouseCell(out Vector3Int cell)) return;
 
         if (!gridSystem.TryGetPlacement(cell, out GridSystem.Placement placement))
         {
-            Deselect(); // clicked empty ground
+            Deselect();
             return;
         }
 
@@ -162,4 +166,21 @@ public class Player : MonoBehaviour
 
     private bool IsBlockedByUI() =>
         blockClicksOverUI && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+
+    private bool IsPointerOverSelectedBuildingUI()
+    {
+        if (SelectedBuilding == null || SelectedBuilding.Instance == null) return false;
+        if (EventSystem.current == null) return false;
+
+        var data = new PointerEventData(EventSystem.current) { position = Input.mousePosition };
+        uiHits.Clear();
+        EventSystem.current.RaycastAll(data, uiHits);
+
+        foreach (var hit in uiHits)
+        {
+            if (SelectedBuilding.Instance.OwnsUIObject(hit.gameObject))
+                return true;
+        }
+        return false;
+    }
 }
