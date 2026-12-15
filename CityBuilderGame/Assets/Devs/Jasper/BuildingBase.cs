@@ -125,6 +125,7 @@ public abstract class BuildingBase : MonoBehaviour
     public void CollectStoredItems()
     {
         if (currentCount <= 0) return;
+        Debug.Log($"Collected {currentCount} {ProducedResource}");
         CityStatsManager.Instance.Add(ProducedResource, currentCount);
         currentCount = 0;
         //CloseBuildingUI();
