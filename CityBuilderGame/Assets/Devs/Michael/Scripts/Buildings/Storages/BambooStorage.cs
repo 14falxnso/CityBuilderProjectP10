@@ -1,49 +1,54 @@
 public class BambooStorage : StoragesBase
 {
-    //private void Start()
-    //{
-    //    currentStorage = CityStatsManager.instance.bamboo;
-    //    maxAmountStorage = 250;
-    //}
-    //private void Update()
-    //{
-    //    currentStorage = CityStatsManager.instance.bamboo;
-    //}
+    private void Start()
+    {
+        maxAmountStorage = 250;
 
-    //public override void OnBuildingClicked()
-    //{
-    //    base.OnBuildingClicked();
-    //    // Additional logic specific to the cleaning building when clicked
-    //    bigTabUI.SetActive(true);
-    //}
+        var rm = CityStatsManager.Instance;
+        rm.SetCapacity(ResourceType.Bamboo, maxAmountStorage);
+        currentStorage = rm.Get(ResourceType.Bamboo);
 
-    //public override void OnBuildingPlaced()
-    //{
-    //    base.OnBuildingPlaced();
-    //    // Additional logic specific to the fishing building when placed
+        rm.OnResourceChanged += HandleResourceChanged;
+    }
 
-    //}
+    private void OnDestroy()
+    {
+        if (CityStatsManager.Instance != null)
+            CityStatsManager.Instance.OnResourceChanged -= HandleResourceChanged;
+    }
 
-    //public override void OnBuildingMoved()
-    //{
-    //    base.OnBuildingMoved();
-    //    // Additional logic specific to the cleaning building when moved
+    private void HandleResourceChanged(ResourceType type, int amount)
+    {
+        if (type == ResourceType.Bamboo)
+            currentStorage = amount;
+    }
 
-    //}
+    public override void OnBuildingClicked()
+    {
+        base.OnBuildingClicked();
+        bigTabUI.SetActive(true);
+    }
 
-    //public override void OnBuildingUpgraded()
-    //{
-    //    //Upgrade the building, make it more efficient, etc
-    //    //Sounds, animations, etc
-    //    storageLevel++;
-    //    if (storageLevel == 3)
-    //    {
-    //        maxAmountStorage *= 2;
-    //        upgradeButton.SetActive(false);
-    //    }
-    //    else if (storageLevel == 2)
-    //    {
-    //        maxAmountStorage *= 2;
-    //    }
-    //}
+    public override void OnBuildingPlaced()
+    {
+        base.OnBuildingPlaced();
+    }
+
+    public override void OnBuildingMoved()
+    {
+        base.OnBuildingMoved();
+    }
+
+    public override void OnBuildingUpgraded()
+    {
+        storageLevel++;
+
+        if (storageLevel == 2 || storageLevel == 3)
+            maxAmountStorage *= 2;
+
+        if (storageLevel >= 3)
+            upgradeButton.SetActive(false);
+
+        CityStatsManager.Instance.SetCapacity(ResourceType.Bamboo, maxAmountStorage);
+    }
 }
