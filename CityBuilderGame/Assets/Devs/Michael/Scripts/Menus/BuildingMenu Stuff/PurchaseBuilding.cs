@@ -33,11 +33,14 @@ public class PurchaseBuilding : MonoBehaviour
 
     // player inventory linken
 
+    [Header("Links")]
+    [SerializeField] private Player playerScript;
+
     private void Start()
     {
         //lockImage.SetActive(true);
         imageObject.sprite = buildingTexture;
-
+        playerScript = FindAnyObjectByType<Player>();
     }
 
     private void Update()
@@ -83,9 +86,7 @@ public class PurchaseBuilding : MonoBehaviour
 
     private void AddBuildingToPlayerInventory() // vervang de tijdelijke list door de player inventory
     {
-        //List<BuildingSriptable> testInventory;
-
-        //testInventory.Add( buildingObject ); 
+        playerScript.buildingToBuild = buildingObject;
     }
 
     private void UpdateText() // update de text 

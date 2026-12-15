@@ -6,7 +6,7 @@ using UnityEngine.EventSystems;
 public class Player : MonoBehaviour
 {
     [SerializeField] private GridSystem gridSystem;
-    [SerializeField] private BuildingData buildingToBuild;
+    [SerializeField] public BuildingData buildingToBuild;
 
     [SerializeField] private bool isInBuildingMode = false;
     [SerializeField] private KeyCode toggleKey = KeyCode.B;
