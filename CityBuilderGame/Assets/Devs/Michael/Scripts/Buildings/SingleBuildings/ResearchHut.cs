@@ -8,7 +8,6 @@ public class ResearchHut : BuildingBase
     {
         base.OnBuildingClicked();
         // Additional logic specific to the cleaning building when clicked
-        CollectButton.SetActive(true);
         Debug.Log("ResidentHut clicked!");
     }
 
@@ -34,7 +33,6 @@ public class ResearchHut : BuildingBase
 
         if (buildingLevel >= 3)
         {
-            ManageButton.SetActive(false);
         }
     }
 

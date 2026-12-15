@@ -9,7 +9,6 @@ public class ResidentHouse : BuildingBase
     {
         base.OnBuildingClicked();
         // Additional logic specific to the cleaning building when clicked
-        CollectButton.SetActive(true);
         Debug.Log("ResidentHouse clicked!");
     }
 
@@ -35,7 +34,6 @@ public class ResidentHouse : BuildingBase
 
         if (buildingLevel >= 4)
         {
-            UpgradeButton.SetActive(false);
             population = 24;
             CityStatsManager.Instance.AddPopulation(population);
         }

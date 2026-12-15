@@ -7,7 +7,6 @@ public class FishingHut : BuildingBase
     {
         base.OnBuildingClicked();
         // Additional logic specific to the fishing building when clicked
-        CollectButton.SetActive(true);
         Debug.Log("FishingHut clicked!");
     }
 
@@ -32,7 +31,6 @@ public class FishingHut : BuildingBase
         Debug.Log("FishingHut upgraded to level " + buildingLevel);
         if (buildingLevel >= 3)
         {
-            UpgradeButton.SetActive(false);
         }
     }
 

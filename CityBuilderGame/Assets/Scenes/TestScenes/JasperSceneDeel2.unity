@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   gridSystem: {fileID: 1572995533}
-  buildingToBuild: {fileID: 11400000, guid: 459b295ad4526b74888eb09df5018b2c, type: 2}
+  buildingToBuild: {fileID: 11400000, guid: ae04074de607b374d834ebd4b0c4b560, type: 2}
   isInBuildingMode: 1
   toggleKey: 98
   blockClicksOverUI: 0
@@ -1748,7 +1748,7 @@ MonoBehaviour:
   buildingNameText: {fileID: 5590084980456055682}
   buildingName: Enge shit
   buildingTexture: {fileID: 0}
-  lockImage: {fileID: 4685666562936216589}
+  imageObject: {fileID: 0}
   dataText: {fileID: 8641708583737993287}
   buildingObject: {fileID: 0}
   notificationTimer: 0
@@ -3035,7 +3035,7 @@ RectTransform:
   m_Father: {fileID: 3396633464751785269}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -3915,28 +3915,13 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6584484184799951652}
-  - component: {fileID: 6890148781765152788}
   m_Layer: 5
   m_Name: BuildingMenu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &6890148781765152788
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6890148781765152787}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bd93b2e32234168409b74f5cee0e3e05, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BuildingManager
-  buildingMenuUI: {fileID: 0}
-  buildingMenuButton: {fileID: 0}
+  m_IsActive: 0
 --- !u!1 &6892632856805696862
 GameObject:
   m_ObjectHideFlags: 0
@@ -4828,7 +4813,7 @@ MonoBehaviour:
   buildingNameText: {fileID: 8321863644661346582}
   buildingName: pepernoot
   buildingTexture: {fileID: 0}
-  lockImage: {fileID: 513384931575218261}
+  imageObject: {fileID: 0}
   dataText: {fileID: 6439194570132520266}
   buildingObject: {fileID: 0}
   notificationTimer: 0
@@ -4875,9 +4860,9 @@ RectTransform:
   m_Father: {fileID: 9072681961424622172}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: -2, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &8872486159454776592
 MonoBehaviour:
@@ -4894,7 +4879,7 @@ MonoBehaviour:
   buildingNameText: {fileID: 932561771440305849}
   buildingName: knalerwt
   buildingTexture: {fileID: 0}
-  lockImage: {fileID: 5437697139123764972}
+  imageObject: {fileID: 0}
   dataText: {fileID: 4260935626788812668}
   buildingObject: {fileID: 0}
   notificationTimer: 0

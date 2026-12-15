@@ -34,9 +34,6 @@ public class TrawlingNet : BuildingBase
     public override void OnBuildingUpgraded()
     {
         base.OnBuildingUpgraded();
-
-        if (buildingLevel >= 3 && UpgradeButton != null)
-            UpgradeButton.SetActive(false);
     }
 
     public override void CollectItem()

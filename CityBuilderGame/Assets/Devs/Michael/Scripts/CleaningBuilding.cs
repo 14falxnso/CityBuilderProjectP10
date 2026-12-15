@@ -13,15 +13,6 @@ public class CleaningBuilding : BuildingBase
     [SerializeField] private TextMeshProUGUI informationText;
 
     [SerializeField] private GameObject waterObject;
-
-
-
-
-    private void Start()
-    {
-        UpgradeButton.SetActive(true);
-        CollectButton.SetActive(false);
-    }
     private void Update()
     {
         countTime += Time.deltaTime;
@@ -47,7 +38,6 @@ public class CleaningBuilding : BuildingBase
     {
         base.OnBuildingClicked();
         // Additional logic specific to the cleaning building when clicked
-        CollectButton.SetActive(true);
         Debug.Log("Cleaning building clicked!");
     }
 
@@ -73,7 +63,6 @@ public class CleaningBuilding : BuildingBase
 
         if (buildingLevel >= 3)
         {
-            ManageButton.SetActive(false);
         }
     }
 
