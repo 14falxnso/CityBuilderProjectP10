@@ -26,6 +26,7 @@ public class FishingHut : BuildingBase
     public override void OnBuildingUpgraded()
     {
         base.OnBuildingUpgraded();
+        Tutorialpanel.SetActive(false);
         CurrentOutputText.text = buildingLevel + " fish per 7s";
 
         if (buildingLevel + 1 > maxBuildingLevel)

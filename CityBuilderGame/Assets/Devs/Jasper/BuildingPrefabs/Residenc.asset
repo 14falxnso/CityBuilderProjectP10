@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8642a8dfcc6c004197a514cfaee6cb3, type: 3}
+  m_Name: Residenc
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingData
+  tile: {fileID: 11400000, guid: dd5108d8b62c8644cb9b7dd8a9723d11, type: 2}
+  prefab: {fileID: 3867645004338654267, guid: 3efa6589131e21545b3d8bd1256f0089, type: 3}

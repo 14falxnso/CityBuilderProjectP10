@@ -1697,7 +1697,7 @@ MonoBehaviour:
   NextFishText: {fileID: 2956102748805932608}
   StoredText: {fileID: 72096889234527992}
   CollectText: {fileID: 5816981364505601988}
-  Tutorialpanel: {fileID: 0}
+  Tutorialpanel: {fileID: 7560114361718433356}
   LevelText: {fileID: 7822451587585997896}
   UpgradeText: {fileID: 4619196992075699551}
   UpgradeRequirmentsText: {fileID: 6520419668514425800}
