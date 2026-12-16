@@ -1,13 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
-using NUnit.Framework;
 using TMPro;
-using Unity.Mathematics;
-using Unity.Mathematics.Geometry;
-using Unity.VisualScripting;
-using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,7 +12,7 @@ public class FishGameManager : MonoBehaviour
 
     void Awake()
     {
-        if(Instance == null)
+        if (Instance == null)
         {
             Instance = this;
         }
@@ -51,7 +45,7 @@ public class FishGameManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI energyUsedField;
 
     [SerializeField] private Button continueButton;
-    
+
 
     [SerializeField] private EndGameFishStats endGameFishStats;
     public List<FishStats> fishCaughtStats = new List<FishStats>();
@@ -62,14 +56,15 @@ public class FishGameManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI fishCountTracker;
 
     [SerializeField] private GameObject fishCaughtUI;
-    [SerializeField] private List<Image> fishCaughtUIimg = new List<Image>(); 
+    [SerializeField] private List<Image> fishCaughtUIimg = new List<Image>();
     [SerializeField] private GameObject fishCaughtHolder;
 
     [SerializeField] private Image depthIndicator;
 
     private bool hasGameEndedAlready = false;
 
-    private void Start() {
+    private void Start()
+    {
         StartCoroutine(DepthTimer());
         StartCoroutine(FadeOutTutorialTab());
 
@@ -77,11 +72,11 @@ public class FishGameManager : MonoBehaviour
         statScreenHolder.SetActive(false);
 
         endGameFishStats = new EndGameFishStats();
-        
+
         UpdateFishUI();
 
         //zet de fishing UI neer
-        for(int i = 0; i < maxFishCaught; i++)
+        for (int i = 0; i < maxFishCaught; i++)
         {
             GameObject ui = Instantiate(
                 fishCaughtUI,
@@ -97,10 +92,10 @@ public class FishGameManager : MonoBehaviour
 
     private IEnumerator DepthTimer()
     {
-        for(currentDepth = maxDepth; currentDepth > 0; currentDepth--)
+        for (currentDepth = maxDepth; currentDepth > 0; currentDepth--)
         {
             yield return new WaitForFixedUpdate();
-            depthPercentage = 100 - 100 / maxDepth * currentDepth; 
+            depthPercentage = 100 - 100 / maxDepth * currentDepth;
 
             //bereken dit en dat enzo yeah yeah lets go
             bgShader.SetFloat("_HeightFactor", 0.9f - 0.9f / 100f * depthPercentage);
@@ -130,11 +125,11 @@ public class FishGameManager : MonoBehaviour
         //x is totale XP (jaja coole ass berekening einstein type shit)
         float w = 0f;
         float x = 0f;
-        foreach(FishStats s in fishCaughtStats)
+        foreach (FishStats s in fishCaughtStats)
         {
             w += 1f + s.weight;
             x += (
-                1f + s.weight * 1f + s.rarity 
+                1f + s.weight * 1f + s.rarity
             ) * 5f;
         }
 
@@ -143,7 +138,7 @@ public class FishGameManager : MonoBehaviour
 
         endGameFishStats.energyUsed = 10f;
 
-        for(int i = 0; i < 100; i++)
+        for (int i = 0; i < 100; i++)
         {
             yield return new WaitForFixedUpdate();
             playField.transform.position += Vector3.up * 25f;
@@ -160,7 +155,7 @@ public class FishGameManager : MonoBehaviour
 
         UpdateFishUI();
 
-        if(currentFishCaught >= maxFishCaught)
+        if (currentFishCaught >= maxFishCaught)
         {
             StartCoroutine(EndFishingGame());
         }
@@ -170,10 +165,11 @@ public class FishGameManager : MonoBehaviour
     {
         //round on that thang
         e.XPgained = Mathf.CeilToInt(e.XPgained);
-        e.foodGained = Mathf.FloorToInt(e.foodGained);
+        //e.foodGained = Mathf.FloorToInt(e.foodGained);
+        e.foodGained = currentFishCaught;
 
         //fixes weird bug jaja
-        if(hasGameEndedAlready) return;
+        if (hasGameEndedAlready) return;
         hasGameEndedAlready = true;
 
         //laat hem WEL weer zien boeeem
@@ -220,7 +216,7 @@ public class FishGameManager : MonoBehaviour
     {
         yield return new WaitForSeconds(0.75f);
 
-        for(float i = 1; i > 0; i -= 0.05f)
+        for (float i = 1; i > 0; i -= 0.05f)
         {
             tutorialGroup.alpha = i;
             yield return new WaitForFixedUpdate();
@@ -250,18 +246,20 @@ public class FishGameManager : MonoBehaviour
         //     depthIndicator.color = Color.blue;
         // }
 
-        if(depthPercentage < 40f)
+        if (depthPercentage < 40f)
         {
             depthIndicator.color = Color.blue;
-        }else if(depthPercentage < 60f)
+        }
+        else if (depthPercentage < 60f)
         {
             depthIndicator.color = Color.yellow;
-        }else if(depthPercentage < 80f)
+        }
+        else if (depthPercentage < 80f)
         {
             depthIndicator.color = Color.orange;
         }
 
-        for(int i = 0; i < currentFishCaught; i++)
+        for (int i = 0; i < currentFishCaught; i++)
         {
             fishCaughtUIimg[i].color = Color.white;
         }

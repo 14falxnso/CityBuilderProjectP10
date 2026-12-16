@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8642a8dfcc6c004197a514cfaee6cb3, type: 3}
   m_Name: Gert
   m_EditorClassIdentifier: Assembly-CSharp::BuildingData
-  tile: {fileID: 11400000, guid: 794cd4a0757e59341aa859c7a52000c2, type: 2}
+  tile: {fileID: 11400000, guid: dd5108d8b62c8644cb9b7dd8a9723d11, type: 2}
   prefab: {fileID: 3867645004338654267, guid: 3efa6589131e21545b3d8bd1256f0089, type: 3}

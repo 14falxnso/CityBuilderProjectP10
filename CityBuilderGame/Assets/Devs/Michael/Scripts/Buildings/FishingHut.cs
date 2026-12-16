@@ -38,4 +38,9 @@ public class FishingHut : BuildingBase
         }
     }
 
+    public void SwitchToMiniGameScene()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene("FelixVisScenehaha");
+    }
+
 }

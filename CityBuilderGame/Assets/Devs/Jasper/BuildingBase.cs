@@ -14,6 +14,8 @@ public abstract class BuildingBase : MonoBehaviour, IBuilding
     public TextMeshProUGUI StoredText;
     public TextMeshProUGUI CollectText;
 
+    public GameObject Tutorialpanel;
+
     [Header("Upgrade Info")]
     public TextMeshProUGUI LevelText;
     public TextMeshProUGUI UpgradeText;
@@ -169,6 +171,10 @@ public abstract class BuildingBase : MonoBehaviour, IBuilding
     public void OpenUI()
     {
         DetailsUI.SetActive(true);
+        if (buildingLevel == 0)
+        {
+
+        }
     }
 
     public void CloseBuildingUI()

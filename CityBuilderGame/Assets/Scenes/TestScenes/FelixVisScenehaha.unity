@@ -3656,6 +3656,10 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 423e532c-46fc-4965-85f5-069d52874892
     m_ActionName: 'UI/SkipDialogue[/Keyboard/space,/Keyboard/enter,/Mouse/press]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: f932bc58-46a5-4b38-b636-45a049901ef7
+    m_ActionName: 'UI/Pause[/Keyboard/escape]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: UI
@@ -3972,7 +3976,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: idk of dit nodig is (maar voor nu cool jajaja)
+  m_text: 'Rewards:'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
