@@ -34,7 +34,9 @@ public class CityStatsManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+
         Instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
     public int Get(ResourceType type) => amounts[(int)type];

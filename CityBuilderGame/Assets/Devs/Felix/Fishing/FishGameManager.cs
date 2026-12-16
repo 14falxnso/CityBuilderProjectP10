@@ -264,6 +264,13 @@ public class FishGameManager : MonoBehaviour
             fishCaughtUIimg[i].color = Color.white;
         }
     }
+
+
+    public void ContinueButtonPressed()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene("JasperSceneDeel2");
+    }
+
 }
 
 [System.Serializable]
