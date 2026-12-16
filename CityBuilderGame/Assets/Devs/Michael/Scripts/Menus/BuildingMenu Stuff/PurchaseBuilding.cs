@@ -51,23 +51,9 @@ public class PurchaseBuilding : MonoBehaviour
     public void BuyBuilding() // moet op de button komen
     {
 
-        // tijdelijke resources -> moet later de player resources worden
-        //int testCurrency1 = 100;
-        //int testCurrency2 = 100;
-        //int testCurrency3 = 100;
-
-        //if (CityStatsManager.Instance.Level >= currency1 && testCurrency2 >= currency2 && testCurrency3 >= currency3 && !lockImage.activeSelf) // i a o dusss dit moet ja ook vervangen wortden
-        //{
-        //    testCurrency1 -= currency1;
-        //    testCurrency2 -= currency2;
-        //    testCurrency3 -= currency3;
-
-        //    AddBuildingToPlayerInventory();
-        //    purchasedBuilding = true;
-        //    Debug.Log("kopen maatje");
-        //}
         AddBuildingToPlayerInventory();
         purchasedBuilding = true;
+        playerScript.IsInBuildingMode = true;
         Debug.Log("kopen maatje");
 
         ShowNotification();

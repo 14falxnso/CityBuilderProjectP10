@@ -26,11 +26,15 @@ public class FishingHut : BuildingBase
     public override void OnBuildingUpgraded()
     {
         base.OnBuildingUpgraded();
-        // Additional logic specific to the fishing building when upgraded
-        buildingLevel++;
-        Debug.Log("FishingHut upgraded to level " + buildingLevel);
-        if (buildingLevel >= 3)
+        CurrentOutputText.text = buildingLevel + " fish per 7s";
+
+        if (buildingLevel + 1 > maxBuildingLevel)
         {
+            NextOutputText.text = "";
+        }
+        else
+        {
+            NextOutputText.text = (buildingLevel + 1) + " fish per 7s";
         }
     }
 

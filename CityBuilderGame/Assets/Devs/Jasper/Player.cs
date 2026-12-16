@@ -98,7 +98,10 @@ public class Player : MonoBehaviour
         if (Input.GetMouseButtonDown(0))
         {
             if (gridSystem.Place(buildingToBuild, cell))
-                previewDirty = true;
+            {
+                IsInBuildingMode = false;
+                return;
+            }
         }
         else if (Input.GetMouseButtonDown(1))
         {

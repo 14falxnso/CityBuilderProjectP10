@@ -1191,6 +1191,7 @@ MonoBehaviour:
   StoredFill: {fileID: 4311269848427327190}
   upgradeButton: {fileID: 8562010199164793841}
   StoredText: {fileID: 4500681336690268416}
+  LevelText: {fileID: 3608958277358278286}
   UpgradeText: {fileID: 4103980326837942430}
   UpgradeRequirmentsText: {fileID: 4335148041297646709}
   notificationUI: {fileID: 0}

@@ -128,7 +128,7 @@ GameObject:
   - component: {fileID: 3241670329939087661}
   - component: {fileID: 6647366768138426220}
   m_Layer: 0
-  m_Name: Text (TMP)
+  m_Name: CurrentEFfiecientTExt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -631,7 +631,7 @@ MonoBehaviour:
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
-  m_wordSpacing: 0
+  m_wordSpacing: -15
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
@@ -860,7 +860,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3543460002335149600}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4529871736114034655}
+        m_TargetAssemblyTypeName: FishingHut, Assembly-CSharp
+        m_MethodName: UpgradeBuilding
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2490872620263453777
 GameObject:
   m_ObjectHideFlags: 0
@@ -1213,7 +1225,7 @@ GameObject:
   - component: {fileID: 3387498441688050005}
   - component: {fileID: 1232549000805626391}
   m_Layer: 0
-  m_Name: Text (TMP) (1)
+  m_Name: NextEFfiecientTExt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1684,13 +1696,18 @@ MonoBehaviour:
   NextFishText: {fileID: 2956102748805932608}
   StoredText: {fileID: 72096889234527992}
   CollectText: {fileID: 5816981364505601988}
+  LevelText: {fileID: 7822451587585997896}
   UpgradeText: {fileID: 4619196992075699551}
   UpgradeRequirmentsText: {fileID: 6520419668514425800}
+  CurrentOutputText: {fileID: 6647366768138426220}
+  NextOutputText: {fileID: 1232549000805626391}
+  NextLevelText: {fileID: 6011496005526716579}
   currentEfficiency: 100
   buildingLevel: 1
   maxBuildingLevel: 3
   currentCount: 0
   maxCapacity: 50
+  productionTime: 7
   notificationUI: {fileID: 0}
   notificationTextUI: {fileID: 0}
   smoothSpeed: 5
@@ -2358,7 +2375,7 @@ MonoBehaviour:
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
-  m_wordSpacing: 0
+  m_wordSpacing: -15
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0

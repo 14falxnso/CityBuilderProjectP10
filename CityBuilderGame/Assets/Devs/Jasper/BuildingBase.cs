@@ -10,10 +10,17 @@ public abstract class BuildingBase : MonoBehaviour, IBuilding
     public Image StoredFill;
     public Image NextFishFill;
     public TextMeshProUGUI NextFishText;
+
     public TextMeshProUGUI StoredText;
     public TextMeshProUGUI CollectText;
+
+    [Header("Upgrade Info")]
+    public TextMeshProUGUI LevelText;
     public TextMeshProUGUI UpgradeText;
     public TextMeshProUGUI UpgradeRequirmentsText;
+    public TextMeshProUGUI CurrentOutputText;
+    public TextMeshProUGUI NextOutputText;
+    public TextMeshProUGUI NextLevelText;
 
     [Range(0, 150)]
     public int currentEfficiency = 100;
@@ -22,6 +29,9 @@ public abstract class BuildingBase : MonoBehaviour, IBuilding
 
     public int currentCount;
     public int maxCapacity;
+
+    [Header("Production")]
+    [SerializeField] private float productionTime = 7f;
 
     [Header("Notificatie")]
     [SerializeField] private GameObject notificationUI;
@@ -38,15 +48,14 @@ public abstract class BuildingBase : MonoBehaviour, IBuilding
     protected virtual void Awake()
     {
         if (DetailsUI != null) DetailsUI.SetActive(false);
-        CollectText.text = "Collect " + currentCount.ToString();
-        StoredText.text = currentCount.ToString() + "/" + maxCapacity.ToString();
-        StoredFill.fillAmount = (float)currentCount / maxCapacity;
 
-        StartCoroutine(UseBuidling());
-        StartCoroutine(BuildingTimer());
-        currentCount = 0;
         if (maxCapacity == 0)
             maxCapacity = 50;
+        currentCount = 0;
+
+        UpdateStorageUI();
+
+        StartCoroutine(ProductionLoop());
     }
 
     virtual public void OnBuildingClicked()
@@ -56,6 +65,11 @@ public abstract class BuildingBase : MonoBehaviour, IBuilding
 
     virtual public void OnBuildingPlaced()
     {
+        GridSystem gridSystem = FindAnyObjectByType<GridSystem>();
+        gridSystem.HidePreview();
+        gridSystem.SetBuildingMode(false);
+        Player player = FindAnyObjectByType<Player>();
+        player.IsInBuildingMode = false;
     }
 
     virtual public void OnBuildingMoved()
@@ -67,6 +81,7 @@ public abstract class BuildingBase : MonoBehaviour, IBuilding
         if (buildingLevel >= maxBuildingLevel && UpgradeText != null)
         {
             UpgradeText.text = "Max Level";
+            NextLevelText.text = "Max Level";
             UpgradeRequirmentsText.text = null;
         }
     }
@@ -79,36 +94,45 @@ public abstract class BuildingBase : MonoBehaviour, IBuilding
             return;
         }
         buildingLevel++;
+        LevelText.text = "Lv. " + buildingLevel.ToString();
         OnBuildingUpgraded();
     }
 
-    IEnumerator UseBuidling()
+    IEnumerator ProductionLoop()
     {
         while (true)
         {
-            yield return new WaitForSeconds(7f);
-            displayedFillAmount = 0f;
+            if (currentCount >= maxCapacity)
+            {
+                targetFillAmount = 0f;
+                displayedFillAmount = 0f;
+                if (NextFishText != null) NextFishText.text = "Storage full";
+
+                yield return new WaitUntil(() => currentCount < maxCapacity);
+            }
+
             targetFillAmount = 0f;
+            displayedFillAmount = 0f;
+
+            int totalSeconds = Mathf.CeilToInt(productionTime);
+            for (int s = 0; s < totalSeconds; s++)
+            {
+                if (NextFishText != null)
+                    NextFishText.text = "Next fish in: " + (totalSeconds - s) + "s";
+
+                yield return new WaitForSeconds(1f);
+                targetFillAmount = (s + 1f) / totalSeconds;
+            }
+
             CollectItem();
         }
     }
 
-    IEnumerator BuildingTimer()
+    private void UpdateStorageUI()
     {
-        while (true)
-        {
-            yield return new WaitForSeconds(1f);
-            FillTimer();
-        }
-    }
-
-    private void FillTimer()
-    {
-        if (NextFishFill != null)
-        {
-            targetFillAmount += 1f / 7f;
-            NextFishText.text = "Next fish in: " + Mathf.CeilToInt((1f - targetFillAmount) * 7f).ToString() + " s";
-        }
+        if (CollectText != null) CollectText.text = "Collect " + currentCount;
+        if (StoredText != null) StoredText.text = currentCount + "/" + maxCapacity;
+        if (StoredFill != null) StoredFill.fillAmount = (float)currentCount / maxCapacity;
     }
 
     private void Update()
@@ -123,12 +147,8 @@ public abstract class BuildingBase : MonoBehaviour, IBuilding
     {
         if (currentCount < maxCapacity)
         {
-            Debug.Log("Item gevangen!");
-
-            currentCount++;
-            CollectText.text = "Collect " + currentCount.ToString();
-            StoredText.text = currentCount.ToString() + "/" + maxCapacity.ToString();
-            StoredFill.fillAmount = (float)currentCount / maxCapacity;
+            currentCount = Mathf.Min(currentCount + buildingLevel, maxCapacity);
+            UpdateStorageUI();
         }
         else
         {
@@ -164,9 +184,7 @@ public abstract class BuildingBase : MonoBehaviour, IBuilding
         int added = CityStatsManager.Instance.Add(ProducedResource, currentCount);
         currentCount -= added;
 
-        CollectText.text = "Collect " + currentCount.ToString();
-        StoredText.text = currentCount.ToString() + "/" + maxCapacity.ToString();
-        StoredFill.fillAmount = (float)currentCount / maxCapacity;
+        UpdateStorageUI();
     }
 
     public bool OwnsUIObject(GameObject go)
