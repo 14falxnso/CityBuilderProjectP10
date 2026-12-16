@@ -16,6 +16,7 @@ public abstract class StoragesBase : MonoBehaviour
     public Image StoredFill;
     public GameObject upgradeButton;
     public TextMeshProUGUI StoredText;
+    public TextMeshProUGUI LevelText;
     public TextMeshProUGUI UpgradeText;
     public TextMeshProUGUI UpgradeRequirmentsText;
 
@@ -113,6 +114,7 @@ public abstract class StoragesBase : MonoBehaviour
         if (storageLevel >= MaxLevel) return;
 
         storageLevel++;
+        LevelText.text = "Lv. " + storageLevel.ToString();
         maxAmountStorage *= 2;
         ApplyCapacity();
 

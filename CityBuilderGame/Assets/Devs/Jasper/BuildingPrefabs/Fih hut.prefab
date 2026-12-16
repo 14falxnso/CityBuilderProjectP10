@@ -1681,6 +1681,7 @@ MonoBehaviour:
   DetailsUI: {fileID: 3401533184451390484}
   StoredFill: {fileID: 6173828875501830474}
   NextFishFill: {fileID: 2258344438718635870}
+  NextFishText: {fileID: 2956102748805932608}
   StoredText: {fileID: 72096889234527992}
   CollectText: {fileID: 5816981364505601988}
   UpgradeText: {fileID: 4619196992075699551}

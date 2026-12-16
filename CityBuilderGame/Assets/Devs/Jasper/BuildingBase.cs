@@ -9,6 +9,7 @@ public abstract class BuildingBase : MonoBehaviour, IBuilding
     public GameObject DetailsUI;
     public Image StoredFill;
     public Image NextFishFill;
+    public TextMeshProUGUI NextFishText;
     public TextMeshProUGUI StoredText;
     public TextMeshProUGUI CollectText;
     public TextMeshProUGUI UpgradeText;
@@ -106,6 +107,7 @@ public abstract class BuildingBase : MonoBehaviour, IBuilding
         if (NextFishFill != null)
         {
             targetFillAmount += 1f / 7f;
+            NextFishText.text = "Next fish in: " + Mathf.CeilToInt((1f - targetFillAmount) * 7f).ToString() + " s";
         }
     }
 
