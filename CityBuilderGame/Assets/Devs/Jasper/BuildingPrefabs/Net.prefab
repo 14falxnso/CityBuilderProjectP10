@@ -1462,6 +1462,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrawlingNet
   DetailsUI: {fileID: 2139917010503760833}
+  StoredFill: {fileID: 0}
+  NextFishFill: {fileID: 0}
+  StoredText: {fileID: 0}
+  CollectText: {fileID: 0}
+  UpgradeText: {fileID: 0}
+  UpgradeRequirmentsText: {fileID: 0}
   currentEfficiency: 100
   buildingLevel: 1
   maxBuildingLevel: 3
@@ -1469,6 +1475,7 @@ MonoBehaviour:
   maxCapacity: 0
   notificationUI: {fileID: 0}
   notificationTextUI: {fileID: 0}
+  smoothSpeed: 5
 --- !u!1 &4255127405964092882
 GameObject:
   m_ObjectHideFlags: 0
@@ -1852,7 +1859,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 2.5800016, y: 18.81455}
+  m_AnchoredPosition: {x: 5.44, y: 18.81455}
   m_SizeDelta: {x: 9.728247, y: 9.728252}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &5301395138400309497
@@ -2958,7 +2965,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Fishing Hut
+  m_text: Thrawling Net
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3024,7 +3031,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -0.18612114, y: 0, z: -1.650491, w: 2.0000377}
+  m_margin: {x: -0.7783118, y: 0, z: -2.5654004, w: 2.0000377}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   gridSystem: {fileID: 1572995533}
-  buildingToBuild: {fileID: 11400000, guid: ae04074de607b374d834ebd4b0c4b560, type: 2}
+  buildingToBuild: {fileID: 11400000, guid: 4c26dbbdbe34112408cfff82ec2e7ae8, type: 2}
   isInBuildingMode: 1
   toggleKey: 98
   blockClicksOverUI: 0
@@ -1758,6 +1758,7 @@ MonoBehaviour:
   currency3: 0
   boughtBuildingMessage: {fileID: 310310971472446258}
   bbMessageText: {fileID: 1141453882408596032}
+  playerScript: {fileID: 0}
 --- !u!1 &1086078842045917536
 GameObject:
   m_ObjectHideFlags: 0
@@ -4823,6 +4824,7 @@ MonoBehaviour:
   currency3: 0
   boughtBuildingMessage: {fileID: 310310971472446258}
   bbMessageText: {fileID: 1141453882408596032}
+  playerScript: {fileID: 0}
 --- !u!224 &8766781476705302313
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4889,6 +4891,7 @@ MonoBehaviour:
   currency3: 0
   boughtBuildingMessage: {fileID: 310310971472446258}
   bbMessageText: {fileID: 1141453882408596032}
+  playerScript: {fileID: 0}
 --- !u!114 &8883993891596345975
 MonoBehaviour:
   m_ObjectHideFlags: 0

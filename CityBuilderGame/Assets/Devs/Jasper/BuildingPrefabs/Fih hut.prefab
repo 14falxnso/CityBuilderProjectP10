@@ -1689,7 +1689,7 @@ MonoBehaviour:
   buildingLevel: 1
   maxBuildingLevel: 3
   currentCount: 0
-  maxCapacity: 0
+  maxCapacity: 50
   notificationUI: {fileID: 0}
   notificationTextUI: {fileID: 0}
   smoothSpeed: 5

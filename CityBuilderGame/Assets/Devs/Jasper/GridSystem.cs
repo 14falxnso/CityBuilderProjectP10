@@ -11,13 +11,13 @@ public class GridSystem : MonoBehaviour
         public Vector3Int Origin;
         public TileBase Tile;
         public Vector3Int[] Cells;
-        public GameObject InstanceObject;   // spawned prefab (can be null)
-        public BuildingBase Instance;       // BuildingBase found on it (can be null)
+        public GameObject InstanceObject;
+        public IBuilding Instance;
     }
 
     [SerializeField] private Tilemap groundTilemap;
     [SerializeField] private Tilemap buildingTilemap;
-    [SerializeField] private Transform buildingParent;   // spawned building prefabs become children of this
+    [SerializeField] private Transform buildingParent;
 
     [SerializeField] private bool requireGroundTile = true;
     [SerializeField, Range(0f, 0.5f)] private float footprintTolerance = 0.1f;
@@ -142,7 +142,6 @@ public class GridSystem : MonoBehaviour
 
         if (host == null)
         {
-            // The tilemap can create its tile object a moment after SetTile, so try again next frame.
             StartCoroutine(SpawnNextFrame(prefab, placement));
             return;
         }
@@ -173,15 +172,20 @@ public class GridSystem : MonoBehaviour
 
         placement.InstanceObject = instance;
 
-        // Optional: hook up BuildingBase if the prefab has one (on the root or a child)
-        BuildingBase building = instance.GetComponentInChildren<BuildingBase>(true);
+        IBuilding building = instance.GetComponentInChildren<IBuilding>(true);
+        if (building == null) building = instance.GetComponentInParent<IBuilding>();
         placement.Instance = building;
 
-        if (building != null)
+        if (building == null)
         {
-            building.Placement = placement;
-            building.OnBuildingPlaced();
+            Debug.LogWarning($"GridSystem: no IBuilding found on prefab '{prefab.name}'.", instance);
+            return;
         }
+
+        Debug.Log($"GridSystem: attached {building.GetType().Name} on '{prefab.name}'.", instance);
+
+        if (building is BuildingBase bb) bb.Placement = placement;
+        building.OnBuildingPlaced();
     }
 
     private Placement PlaceTile(TileBase tile, Vector3Int origin)

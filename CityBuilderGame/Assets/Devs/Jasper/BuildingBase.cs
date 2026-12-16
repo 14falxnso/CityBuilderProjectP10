@@ -2,7 +2,8 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-public abstract class BuildingBase : MonoBehaviour
+
+public abstract class BuildingBase : MonoBehaviour, IBuilding
 {
     [Header("UI Info")]
     public GameObject DetailsUI;
@@ -30,7 +31,6 @@ public abstract class BuildingBase : MonoBehaviour
     private float displayedFillAmount;
     [SerializeField] private float smoothSpeed = 5f;
 
-
     public GridSystem.Placement Placement { get; set; }
     protected abstract ResourceType ProducedResource { get; }
 
@@ -41,12 +41,11 @@ public abstract class BuildingBase : MonoBehaviour
         StoredText.text = currentCount.ToString() + "/" + maxCapacity.ToString();
         StoredFill.fillAmount = (float)currentCount / maxCapacity;
 
-
-
         StartCoroutine(UseBuidling());
         StartCoroutine(BuildingTimer());
         currentCount = 0;
-        maxCapacity = 100;
+        if (maxCapacity == 0)
+            maxCapacity = 50;
     }
 
     virtual public void OnBuildingClicked()
@@ -166,13 +165,11 @@ public abstract class BuildingBase : MonoBehaviour
         CollectText.text = "Collect " + currentCount.ToString();
         StoredText.text = currentCount.ToString() + "/" + maxCapacity.ToString();
         StoredFill.fillAmount = (float)currentCount / maxCapacity;
-
     }
 
     public bool OwnsUIObject(GameObject go)
     {
         return IsPartOf(go, DetailsUI);
-
     }
 
     private static bool IsPartOf(GameObject go, GameObject root)
